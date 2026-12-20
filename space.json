@@ -1,0 +1,8 @@
+{
+  "description": "Egy egyszemélyes, 2D-s western lovasmenedzser-játék, amelyben a játékos lovakat vásárol, edz és versenyeztet, alkalmazottakat oszt be, és fokozatosan bővíti a lovasbirtokát.",
+  "entry": "client/dist/index.html",
+  "name": "ROCKRIDGE RANCH",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "lovasmenedzser-jatek"
+}

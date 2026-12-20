@@ -1,0 +1,2625 @@
+==============================================================================
+ROCKRIDGE RANCH — SZABÁLYRENDSZER ÉS MATEK
+==============================================================================
+
+Ez a fájl a játék jelenlegi szabályait és számításait írja le közérthető
+formában. Sima szövegfájl (.txt), ezért bármelyik szövegszerkesztőben
+megnyitható, átírható, megjegyzésekkel ellátható és visszaküldhető.
+
+FONTOS SZERKESZTÉSI MEGJEGYZÉS
+-----------------------------
+Ez a fájl leírás, nem a játék futtatható beállításfájlja. Ha itt átírsz egy
+számot, attól önmagában még nem változik meg a játék. A fájl végén külön
+paraméterjegyzék van „Saját érték / megjegyzés” sorokkal: oda beírhatod,
+mit szeretnél másképp, és a módosítást a kódban kell átvezetni. A legtöbb
+egyensúlyi érték helyét is megadom, hogy könnyen megtalálható legyen.
+
+A táblázatok jelentős része a játék aktuális állandóiból készül, ezért
+letöltéskor a jelenlegi értékeket mutatja. A képletekben a „×” szorzást,
+a „/” osztást, a „clamp” pedig azt jelenti, hogy az eredményt a játék a
+megadott alsó és felső határ közé szorítja.
+
+TARTALOM
+-------
+1.  Miért csak helyi verseny volt a 24. fejezetig, és mi változott?
+2.  Kezdés, idő, mentés és a hét elszámolása
+3.  Beosztások és automatikus pihenés
+4.  Épületek, férőhelyek és építési árak
+5.  Lovak: képességek, potenciál, fajták, becslés és piaci érték
+6.  Emberek: képességek, fizetés, XP és felvétel
+7.  Edzés, szakági jártasság, pihenés, lovarda és tenyésztés
+8.  Hírnév és hivatalos versenyek
+9.  Versenypontszám, ellenfelek, díjak és esélyjelzés
+10. Hivatalos versenyszámok táblázata
+11. Csak eseményként szereplő lovas dolgok
+12. Véletlenszerű események
+13. Újság, lóvétel, lóeladás, álláskeresők és vevők
+14. Pénzügyek és heti előrejelzés
+15. Történeti küldetések és zárolások
+16. Naptár, tervezett versenyek és bajnokságok
+17. Véletlen, kerekítés, korlátok és apró sajátosságok
+18. Szerkeszthető paraméterjegyzék
+
+==============================================================================
+1. MIÉRT CSAK HELYI VERSENY VOLT A 24. FEJEZETIG, ÉS MI VÁLTOZOTT?
+==============================================================================
+
+A probléma oka nem az volt, hogy a játékos rosszul nevezett volna. Két
+külön zár egyszerre működött:
+
+1. TÖRTÉNETI PLAFON
+   A hivatalos verseny az 5. fejezettől volt elérhető, de a megyei szintet
+   a kód külön is visszatartotta a 27. fejezetig, az államit a 38.-ig, a
+   regionálist és országost pedig a 46.-ig. Ezért a 24. fejezetnél még
+   akkor sem jelenhetett meg megyei verseny, ha a farm hírneve már elég
+   magas volt hozzá. A zárolt kártyák nem is látszottak, ezért úgy tűnt,
+   mintha egyáltalán nem létezne magasabb verseny.
+
+2. TÚL MAGAS HÍRNÉVKÜSZÖBÖK
+   A farm 12 hírnévponttal indul. Helyi versenyen győzelemért 4, második
+   helyért 3, harmadikért 2, negyedikért 1 pont jár. A megyei szinthez
+   korábban 30, az államihoz 90, a regionálishoz 200, az országoshoz 400
+   pont kellett. Ez a tényleges pontszerzéshez képest túl lassú volt.
+
+A JAVÍTÁS ÉS A JELENLEGI SZABÁLY
+-------------------------------
+- Az 5. fejezet után megszűnt a versenyszintek történeti plafonja.
+  Onnantól a presztízsszinteket nem a történet, hanem két feltétel
+  együtt szabályozza: a hírnév és a szakágankénti győzelem.
+- A hírnévküszöbök: megyei 25, állami 80, regionális 150, országos
+  400 pont. Ezek szándékosan magasak.
+- Emellett minden versenyszámban külön legalább egy győzelem kell az
+  eggyel alacsonyabb kategóriában: megyei galopp csak megnyert helyi
+  galopp után nevezhető, állami galopphoz megyei galoppgyőzelem kell,
+  és így tovább. Másik szakág győzelme nem nyitja meg a szintet.
+- Betöltéskor a játék a farmtrófeákból feltölti a szakágankénti
+  győzelmi nyilvántartást, így a korábban megszerzett győzelmek
+  számítanak. A feltételeknek nem megfelelő kártyák lekerülnek
+  (nevezési díjuk visszajár), az üres heti helyeket pedig alacsonyabb
+  szintű, még meg nem nyert szakágú verseny tölti ki.
+- A versenyablak megmutatja, hány hírnévpont és melyik győzelem
+  hiányzik; a tulajdonosi ház Hírnév füle szakáganként is listázza a
+  legmagasabb elérhető szintet és a győzelmeket.
+- A kisebb versenyek magasabb hírnévnél sem tűnnek el: a kínálat bővül.
+
+A 24. FEJEZET HIBÁJA
+--------------------
+A regenerációs küldetés korábban csak a regeneráció után ellenőrizte,
+hogy van-e ló és alkalmazott az istállóban. Ha a ló a hét végére teljesen
+kipihente magát, a beosztása addigra automatikusan törlődött, ezért a
+közös hét nem számított. Most a játék a hét elszámolásának elején rögzíti
+a beosztást. A kipihentség tehát már nem bünteti a játékost.
+
+A meglévő elakadt mentést a játék betöltéskor megpróbálja felszabadítani:
+ha a 24. fejezet küldetése óta legalább egy hét eltelt, és alkalmazott van
+beosztva a regenerációs istállóba, jóváírja a hiányzó hetet. Ha az
+alkalmazott már nincs ott, újra be kell osztani egy lovat és egy
+alkalmazottat, majd meg kell várni a hét zárását. Jack önmagában nem
+számít alkalmazottnak ennél a küldetésnél.
+
+==============================================================================
+2. KEZDÉS, IDŐ, MENTÉS ÉS A HÉT ELSZÁMOLÁSA
+==============================================================================
+
+ÚJ JÁTÉK
+--------
+- Főszereplő: Jack Mercer. Nincs karakteralkotás.
+- Kezdő pénz: 14 000 $.
+- Kezdő hírnév: 12 pont (1. szint, Ismeretlen farm).
+- Kezdő dátum: Március, W1. Nincs évszám és nincs öregedés.
+- Kezdő ló: Rusty, mén, American Quarter Horse.
+- Jack kezdetben az egyetlen dolgozó. Nem kap fizetést, nem foglal
+  barakkférőhelyet és nem bocsátható el.
+- Kezdő épületek: tulajdonosi ház 1. szint, főistálló 1. szint,
+  nagy körkarám 1. szint. Minden más épület 0. szinten van, vagyis
+  előbb meg kell építeni.
+- Jack kezdő képességei:
+  Lovastudás: 6/10.
+  Reflex: 5/10.
+  Precizitás: 4/10.
+  Egyensúly: 5/10.
+  Taktika: 3/10.
+  Oktatókészség: 3/10.
+  Állatkezelés: 5/10.
+  Lóismeret: 3/10.
+- Jack és Rusty szakági jártassága induláskor: Quarter 18 XP,
+  Hordókerülés 12 XP. A többi szakág 0 XP-ről indul.
+- Rusty fáradtsága induláskor 5 pont, vagyis erőnléte 95%.
+- Rusty képességei véletlenszerűek, de legalább a saját rejtett
+  potenciáljának körülbelül 55–82%-át elérik képességenként.
+
+IDŐ
+---
+- Egy hónap 4 hétből áll: W1, W2, W3, W4.
+- Egy teljes naptári ciklus 48 hét. December W4 után Január W1 következik.
+- Évszakok: December–Február tél, Március–Május tavasz,
+  Június–Augusztus nyár, Szeptember–November ősz. Az évszak jelenleg
+  elsősorban jelzés, önálló gazdasági szorzója nincs.
+- Sebességek: szünet; normál 5,00 másodperc/hét; kétszeres 2,50 másodperc/hét; négyszeres 1,25 másodperc/hét.
+- Szóköz: szünet és folytatás.
+- Adatlap, naptár, újság, nevezés, versenyeredmény, párbeszéd, beállítás
+  és véletlenszerű esemény alatt az idő automatikusan megáll.
+
+A HÉT ELSZÁMOLÁSA
+-----------------
+A hét oszthatatlan egység. A játék nem ad részleges jutalmat azért, ha
+valaki a hét közepén rövid időre be volt osztva valahova. A hét zárásakor
+az akkor érvényes beosztás számít, és minden hét pontosan egyszer
+számolódik el. A sorrend nagyjából ez:
+
+1. Érvénytelen vagy ütköző beosztások rendbetétele.
+2. Automatikus pihenés ellenőrzése a hét eleji erőnlét alapján.
+3. Körkarám-edzések.
+4. Lovardai vendéglovagoltatás és bevétel.
+5. Regeneráció és normál pihenés.
+6. Tenyésztési kísérletek, vemhességek és ellések.
+7. Hivatalos versenyek, díjak, hírnév és trófeák.
+8. XP és képességpontok.
+9. Fizetések és lovak ellátási költsége.
+10. Automatikus pihenés újbóli ellenőrzése.
+11. Történeti célok ellenőrzése.
+12. Következő hét versenyeinek és újságjának elkészítése.
+
+MENTÉS
+------
+- Három mentési hely van.
+- A játék minden módosítás után automatikusan ment az aktív helyre.
+- Manuális mentés is van a beállításokban.
+- A mentés a teljes játékállapotot tartalmazza: lovakat, embereket,
+  épületeket, beosztásokat, nevezéseket, történetet, riválisokat,
+  pénzügyeket, eredményeket és a véletlenszám-generátor állapotát is.
+- A jelenlegi mentésverzió: v12. A régebbi mentések betöltéskor
+  automatikusan átfordulnak az új szabályokra. A v12 vezette be az
+  ismert potenciálsávot; régi mentésben minden ló ismeretlenként indul
+  (ismert minimum = aktuális érték, ismert maximum = 100). Jack érintetlen
+  régi kezdő lóismerete 4-ről 3-ra korrigálódik, a fejlesztett érték nem.
+
+==============================================================================
+3. BEOSZTÁSOK ÉS AUTOMATIKUS PIHENÉS
+==============================================================================
+
+HETI KIZÁRÓLAGOSSÁG
+-------------------
+- Egy ló egy héten legfeljebb egy normál feladatot végezhet.
+- Egy ember egy héten legfeljebb egy normál feladatot végezhet.
+- Normál feladat: edzés, lovardai munka, regeneráció felügyelete,
+  tenyésztés felügyelete vagy hivatalos verseny.
+- A versenynevezés is teljes heti beosztásnak számít.
+- Érvényes áthelyezéskor a korábbi feladat megszűnik. Nevezés
+  megszűnésekor a már lefoglalt nevezési díj visszajár.
+- Érvénytelen áthelyezés nem törli a korábbi beosztást.
+- Véletlenszerű esemény kivétel: a résztvevő normál beosztása megmarad.
+
+CSOPORTOS ÉPÜLETEK
+------------------
+Minden beosztási épületben egy emberhez legfeljebb két ló tartozhat,
+csoportonként: a nagy körkarámban, a két kis körkarámban, a lovardában,
+a regenerációs istállóban és a tenyészistállóban is.
+
+- Körkarámban és lovardában előbb az embert kell beosztani, utána a
+  két lovát; ember nélkül a hozzá tartozó lóhelyek inaktívak.
+- Ha körkarámból vagy lovardából leveszed az embert, a két hozzá
+  tartozó ló is felszabadul.
+- A regenerációs istállóba ló ember nélkül is beosztható, de a
+  csoport felügyelője az állatkezelésével arányosan gyorsítja a saját
+  legfeljebb két lovának regenerációját. Felügyelő levételekor a
+  lovak maradnak, csak lassabban regenerálódnak.
+- A tenyészistállóban minden párhoz (kanca + mén) saját munkás
+  tartozik (alkalmazott vagy a tulajdonos). Előbb a munkást kell
+  beosztani: munkás nélkül tenyésztendő lovat sem lehet beosztani.
+  A munkás levételekor a pár lovai felszabadulnak, kivéve a vemhes
+  kancát, aki fogantatás után munkás nélkül is az ellésig marad.
+- Beosztási ablak portré húzásakor, a Beosztás gombbal, TAB nyomva
+  tartásával, vagy az épület táblája fölé vitt kurzorral jelenik meg.
+  Meg nem épített épülethez nincs ilyen ablak; építeni a tulajdonosi
+  ház Épületek fülén lehet. Az ablak kicsi: csak a helyek látszanak.
+- A főképernyő mérete rögzített, a beállításokban állítható 70–130%
+  között; hétváltás, versenykártya-szám és nevezés nem mozgatja.
+
+ISMÉTLŐDŐ ÉS EGYSZERI FELADATOK
+-------------------------------
+- Edzés, lovardai munka és tenyésztési kísérlet ismétlődik, amíg a
+  beosztást meg nem változtatod, vagy a feltételek meg nem szűnnek.
+- Regenerációs beosztás addig marad, amíg a ló fáradtsága el nem éri
+  a 0 pontot; akkor a ló helye felszabadul.
+- Hivatalos verseny egyszeri: hét zárása után a nevezések megszűnnek.
+- Véletlenszerű esemény egyszeri és azonnali hatású.
+
+AUTOMATIKUS PIHENÉS
+-------------------
+- Alapból be van kapcsolva. Pihenési küszöb: 25% erőnlét.
+- Visszatérési küszöb: 90% erőnlét.
+- Ismétlődő munkát végző ló a pihenési küszöb elérésekor vagy alatta
+  a főistállóba megy pihenni. Eredeti helye fenntartva marad.
+- Pihenés közben nem dolgozik, nem termel bevételt és nem kap edzési
+  fejlődést. Normál ütemben regenerálódik.
+- A visszatérési küszöb elérésekor folytatja eredeti feladatát, ha az
+  még érvényes. Ha például közben elvették az oktatóját, szabaddá válik.
+- Nem foglal regenerációs istállóbeli helyet.
+- Nem töröl versenynevezést és nem mozgat vemhes kancát.
+- Kézi beosztással felülírható. A felülírás egy hétre szól.
+- A küszöbök a tulajdonosi házban állíthatók. A visszatérési küszöbnek
+  mindig magasabbnak kell lennie a pihenési küszöbnél.
+
+KORLÁTOZÁSOK
+------------
+- Vemhes kanca nem helyezhető át, nem versenyezhet és nem adható el.
+- Felnevelés alatt álló csikó nem edzhető, nem versenyezhet, nem
+  dolgozhat lovardában és nem tenyészthető.
+- Herélt ló nem használható tenyésztésre.
+- Tenyészpár első helyére kanca, második helyére mén kerülhet.
+- Nem elérhető alkalmazott nem osztható be és nem nevezhető versenyre.
+
+==============================================================================
+4. ÉPÜLETEK, FÉRŐHELYEK ÉS ÉPÍTÉSI ÁRAK
+==============================================================================
+
+Az épületek szintje 0-tól indulhat. A 0. szint azt jelenti: még nincs
+megépítve. Az építés és fejlesztés azonnali, nincs építési idő.
+
+ÁRKÉPLET
+--------
+Alapár × 1,75^(jelenlegi szint) × (1 − házkedvezmény) × (1 − eseménykedvezmény)
+
+- 0. szintről az alapár fizetendő.
+- 1. szintről 2.-ra az alapár 1,75-szöröse.
+- 2. szintről 3.-ra az alapár 1,75² = 3,0625-szöröse, és így tovább.
+- Tulajdonosi ház: 2. szinttől szintenként 6% kedvezmény más épületekre.
+  A ház saját fejlesztésére ez a kedvezmény nem vonatkozik.
+- Véletlenszerű eseményből 25% kedvezmény szerezhető a következő
+  építésre vagy fejlesztésre. Felhasználás után megszűnik.
+- Az ár egész dollárra kerekítődik.
+- Építeni csak akkor lehet, ha a kasszában elég pénz van. Hitelre nem megy.
+
+Főistálló
+  Maximum szint: 6. Alapár: 2600 $.
+  Leírás: Lóférőhelyek bővítése (legfeljebb 20 ló).
+  Férőhely szintenként: 1. szint 4, 2. szint 7, 3. szint 10, 4. szint 13, 5. szint 16, 6. szint 20 ló.
+  A vemhes kancák leendő csikói is helyet foglalnak előre.
+
+Cowboybarakk
+  Maximum szint: 6. Alapár: 2000 $.
+  Leírás: Előbb meg kell építeni; utána személyzeti férőhelyek (legfeljebb 10 alkalmazott). A tulajdonos nem foglal helyet.
+  Férőhely szintenként: 1. szint 2, 2. szint 3, 3. szint 5, 4. szint 7, 5. szint 8, 6. szint 10 alkalmazott.
+  Jack nem foglal férőhelyet.
+
+Nagy körkarám
+  Maximum szint: 5. Alapár: 1800 $.
+  Leírás: Szintenként 1 alkalmazotti és 2 lóhely (legfeljebb 5 ember, 10 ló); szintenként +8% edzésfejlődés.
+  Szintenként 1 ember és 2 ló. Maximum 5 ember és 10 ló.
+  Edzésfejlődési szorzó: 1. szint 1,00; minden további szint +0,08.
+
+Kis körkarám I.
+  Maximum szint: 3. Alapár: 3200 $.
+  Leírás: Megépítés után szintenként 1 alkalmazotti és 2 lóhely (legfeljebb 3 ember, 6 ló), saját edzésprogrammal.
+  Szintenként 1 ember és 2 ló. Maximum 3 ember és 6 ló.
+  Edzésfejlődési szorzó: 1. szint 0,94; minden további szint +0,08.
+
+Kis körkarám II.
+  Maximum szint: 3. Alapár: 4200 $.
+  Leírás: Megépítés után szintenként 1 alkalmazotti és 2 lóhely (legfeljebb 3 ember, 6 ló), saját edzésprogrammal.
+  Szintenként 1 ember és 2 ló. Maximum 3 ember és 6 ló.
+  Edzésfejlődési szorzó: 1. szint 0,94; minden további szint +0,08.
+
+Regenerációs istálló
+  Maximum szint: 5. Alapár: 2600 $.
+  Leírás: Előbb meg kell építeni; öt szinten 1 ember + 2 ló, 2 + 3, 2 + 4, 3 + 5, majd 3 + 6 fér el benne. Ember nélkül is használható, de egy felügyelő legfeljebb két ló regenerációját gyorsítja az állatkezelésével.
+  Férőhely szintenként: 1. szint 2, 2. szint 3, 3. szint 4, 4. szint 5, 5. szint 6 ló. Felügyelői helyek: 1, 2, 2, 3, 3 —
+  egy felügyelőhöz legfeljebb két ló tartozik. Csoportok szintenként:
+  1.: 2 ló + 1 ember; 2.: 2+1 és 1+1; 3.: két teljes 2+1 csoport;
+  4.: 2+1, 2+1 és 1+1; 5.: három teljes 2+1 csoport.
+  Fáradtságváltozás felügyelő nélkül: −42 − 3 × (szint − 1).
+  A csoport felügyelőjével további −1,4 × állatkezelés pont, egészre
+  kerekítve, csak a saját legfeljebb két lovának.
+
+Tenyészistálló
+  Maximum szint: 3. Alapár: 3200 $.
+  Leírás: Előbb meg kell építeni; összesen három szintje van: szintenként egy munkás és egy tenyészpár (kanca + mén) fér el benne. Lovat csak munkással ellátott párhelyre lehet beosztani.
+  Összesen három szint: szintenként egy munkás és egy tenyészpár
+  (kanca + mén), azaz 1., 2., majd 3. szinten 1, 2, illetve 3 pár.
+  Lovat csak munkással ellátott párhelyre lehet beosztani.
+  Fogantatási esély: 50% + 6% × (szint − 1) + 2,5% × a pár felügyelőjének
+  állatkezelése, legfeljebb 92%.
+  Sikeres vemhesség díja: 600 $ × (1 − 10% × (szint − 1)).
+
+Lovarda
+  Maximum szint: 3. Alapár: 3000 $.
+  Leírás: Vendégek lovagoltatása rendszeres bevételért. Megépítés után szintenként 1 alkalmazotti és 2 lóhely (legfeljebb 3 ember, 6 ló).
+  Szintenként 1 ember és 2 ló. Maximum 3 ember és 6 ló.
+  Vendéglovagoltatásból rendszeres heti bevétel származik.
+
+Tulajdonosi ház
+  Maximum szint: 5. Alapár: 1600 $.
+  Leírás: A farm központja és épületáttekintője; szintenként 6% kedvezmény minden építkezésre és fejlesztésre.
+  Épületáttekintő, pénzügyek, hírnév, trófeaszoba, történet és
+  automatikus pihenés beállítása.
+  2. szinttől szintenként 6% építési kedvezmény más épületekre.
+
+TÖRTÉNETI ÉPÍTÉSI ZÁROLÁSOK
+--------------------------
+- Cowboybarakk: 10. fejezettől építhető.
+- Lovarda: 13. fejezettől építhető.
+- Tenyészistálló: 14. fejezettől építhető.
+- Kis körkarám I. és II.: 15. fejezettől építhető.
+- Regenerációs istálló: 23. fejezettől építhető.
+- A zárolás csak az első megépítésre vonatkozik. Ha egy épület már áll,
+  használható és fejleszthető.
+
+==============================================================================
+5. LOVAK: KÉPESSÉGEK, POTENCIÁL, FAJTÁK, BECSLÉS ÉS PIACI ÉRTÉK
+==============================================================================
+
+ALAPKÉPESSÉGEK
+--------------
+Minden lónak hét alapképessége van. Az aktuális érték és a rejtett
+potenciál is nagyjából 1–100 közötti skálán mozog, de a játékos nem
+látja a pontos számokat.
+
+- Sebesség
+- Gyorsulás
+- Állóképesség
+- Erő
+- Ügyesség
+- Fegyelem
+- Bátorság
+
+ERŐNLÉT ÉS FÁRADTSÁG
+--------------------
+- Fáradtság: 0 = teljesen kipihent, 100 = kimerült.
+- Erőnlét = 100 − fáradtság.
+- A fáradtság minden változás után 0 és 100 közé szorul.
+- Címkék: 0–24 fáradtság kipihent; 25–49 enyhén fáradt;
+  50–74 fáradt; 75–100 kimerült.
+
+REJTETT POTENCIÁL ÉS TEHETSÉGKERET
+---------------------------------
+Minden képességnek saját rejtett maximuma van. Edzéssel az aktuális érték
+nem lépheti túl ezt a maximumot. A hét potenciál összege sem lehet
+akármilyen magas: tehetségkeret korlátozza.
+
+- Gyenge: potenciálösszeg 280–350, alapvalószínűség 15%.
+- Átlagos: potenciálösszeg 351–420, alapvalószínűség 60%.
+- Tehetséges: potenciálösszeg 421–490, alapvalószínűség 22%.
+- Kivételes: potenciálösszeg 491–550, alapvalószínűség 3%.
+- Legendás: potenciálösszeg 551–700, alapvalószínűség 0%.
+
+Új ló generálásakor:
+- Véletlenszerűen kiválasztott két képesség erős potenciált kap:
+  64–90 + fajtahajlam.
+- Két képesség gyenge potenciált kap: 20–44 + fajtahajlam.
+- A maradék három közepes potenciált kap: 40–64 + fajtahajlam.
+- Minden potenciál 8 és 98 közé szorul, majd a tehetségkeret szükség
+  esetén főleg a legmagasabb értékekből von le.
+- Aktuális képesség = potenciál × véletlen 42–78%, egészre kerekítve.
+- Két rendszeres szakágban 4–20 XP kezdő jártasságot kap, a többiben 0-t.
+- Fáradtsága 0–28 pont között indul.
+- Neme véletlen: kanca 40%, mén 40%, herélt 20% eséllyel.
+- Újszülött csikó viszont soha nem herélt: kanca vagy mén lehet.
+
+FAJTÁK
+------
+A fajtahajlam a potenciál generálásakor adódik hozzá vagy vonódik le.
+A sorrend: Sebesség, Gyorsulás, Állóképesség, Erő, Ügyesség, Fegyelem,
+Bátorság. A presztízsszorzó a piaci értéket módosítja.
+
+- American Quarter Horse: hajlam [4, 9, 0, 6, 7, 2, 0], piaci presztízsszorzó 1,05.
+- Angol telivér: hajlam [10, 4, 8, 0, 0, -2, 6], piaci presztízsszorzó 1,12.
+- Arab telivér: hajlam [3, 0, 10, -3, 3, 7, 2], piaci presztízsszorzó 1,10.
+- Melegvérű sportló: hajlam [0, 0, 2, 9, 7, 7, 3], piaci presztízsszorzó 1,12.
+- American Paint Horse: hajlam [2, 7, 0, 2, 8, 6, 0], piaci presztízsszorzó 1,00.
+- Appaloosa: hajlam [3, 3, 7, 3, 4, 3, 3], piaci presztízsszorzó 1,00.
+- Amerikai ügető: hajlam [8, 2, 7, 0, 0, 8, 0], piaci presztízsszorzó 1,03.
+
+KÉPESSÉGBECSLÉS ÉS ISMERT POTENCIÁLSÁV
+-------------------------------------
+A becslés pontosságát a farm legjobb lóismerete határozza meg. Sem az
+aktuális képesség, sem a potenciál pontos száma nem látszik: mindkettő
+csak a legjobb lóismeretnek megfelelő rendszerben jelenik meg.
+
+Minden képességhez két további érték tartozik:
+- Ismert minimum potenciál: ennél kisebb nem lehet a tényleges potenciál.
+- Ismert maximum potenciál: ennél nagyobb nem lehet a tényleges potenciál.
+Ismeretlen lónál az ismert minimum megegyezik az aktuális értékkel, az
+ismert maximum pedig 100. Ha az aktuális érték fejlődik, az ismert
+minimum legalább az új aktuális értékre emelkedik.
+
+Megjelenítés:
+- Lóismeret 0–3: Gyenge / Közepes / Kiváló kategória.
+  Gyenge: 1–33; Közepes: 34–66; Kiváló: 67–100. A kitöltött zöld
+  jelölés a jelenlegi kategória, a bordó keretes jelölések az ismert
+  lehetséges potenciál kategóriái.
+- Lóismeret 4–7: öt csillag, nulla csillag nincs.
+  1–20 = 1 csillag; 21–40 = 2; 41–60 = 3; 61–80 = 4; 81–100 = 5.
+  Az arany csillagok a jelenlegi értéket mutatják, a bordó keret az
+  ismert lehetséges potenciál csillagsávját.
+- Lóismeret 8–10: tízfokozatú skála. Érték = felfelé kerekített
+  (képesség / 10), 1 és 10 közé szorítva. A zöld jelölések a jelenlegi
+  értéket, a bordó keretes jelölések és a „pot.” felirat az ismert
+  lehetséges potenciál sávját mutatják.
+- Lóismeret 4-től szöveges szakértői vélemény is megjelenhet, de csak az
+  ismert potenciálsáv alapján; a tényleges potenciált nem árulja el.
+
+POTENCIÁL-MEGISMERÉSI PONTOK
+----------------------------
+Egy megismerési pont egy képességponttal szűkíti az ismert sáv
+szélességét: fele-fele arányban emeli az ismert minimumot és
+csökkenti az ismert maximumot. Ha az egyik oldal már elérte a
+tényleges potenciált, a maradék pont a másik oldalt szűkíti.
+Egyik határ sem léphet túl a
+tényleges potenciálon; amikor a minimum és maximum találkozik, a
+potenciál pontosan ismertté válik (de továbbra is csak becslési
+rendszerben látszik).
+
+A pontmennyiséget a lóhoz beosztott ember lóismerete szorozza:
+szorzó = 0,6 + 0,1 × Lóismeret.
+- Lóismeret 1: 0,70× szorzó.
+- Lóismeret 2: 0,80× szorzó.
+- Lóismeret 3: 0,90× szorzó.
+- Lóismeret 4: 1,00× szorzó.
+- Lóismeret 5: 1,10× szorzó.
+- Lóismeret 6: 1,20× szorzó.
+- Lóismeret 7: 1,30× szorzó.
+- Lóismeret 8: 1,40× szorzó.
+- Lóismeret 9: 1,50× szorzó.
+- Lóismeret 10: 1,60× szorzó.
+
+Egy EGYSÉG jelenleg 10,00 megismerési pont.
+
+Tevékenységek alap pontmennyisége és elosztása:
+- Verseny: 1 egység = 10,00 megismerési pont. 70% a verseny
+  szakági súlyainak megfelelően, 30% egyenletesen mind a hét képesség
+  között. A lovas lóismerete számít.
+- Képességedzés: 1,5 egység = 15,00 megismerési pont. 70% az edzett
+  képességre, 15–15% a két másodlagos képességre. A beosztott oktató
+  lóismerete számít.
+- Szakági edzés: 0,5 egység = 5,00 megismerési pont. Ugyanúgy oszlik el,
+  mint versenyen: 70% szakági súly, 30% egyenletes. A beosztott oktató
+  lóismerete számít.
+- Felügyelt regeneráció: 0,5 egység = 5,00 megismerési pont. Állóképesség 50%,
+  Fegyelem 30%, Bátorság 20%. Csak akkor jár, ha alkalmazott vagy Jack
+  van beosztva a regenerációs istállóba; a beosztott ember lóismerete
+  számít. Felügyelet nélküli pihenés nem ad megismerési pontot.
+
+Képességedzés másodlagos képességei:
+- Sebesség: Gyorsulás, Állóképesség.
+- Gyorsulás: Sebesség, Erő.
+- Állóképesség: Sebesség, Fegyelem.
+- Erő: Állóképesség, Bátorság.
+- Ügyesség: Gyorsulás, Fegyelem.
+- Fegyelem: Ügyesség, Bátorság.
+- Bátorság: Ügyesség, Erő.
+
+Példa: 6-os lóismeretű oktatóval végzett képességedzés alapja 1,5 egység,
+azaz 15 pont, szorzója 1,20×, tehát összesen 18 megismerési pont jár.
+Ebből az edzett képesség 12,60, a két másodlagos képesség egyenként
+2,70 pontot kap.
+
+PIACI ÉRTÉK
+-----------
+Átlagos aktuális képesség = a hét képesség átlaga.
+
+Piaci érték =
+  (átlagos képesség × 58
+   + legjobb szakági XP × 9
+   + győzelmek száma × 260
+   + eddigi versenydíj × 0,04)
+  × fajta presztízsszorzója,
+majd 10 dollárra kerekítve.
+
+- A rejtett potenciál szinte egyáltalán nem számít bele az árba.
+  Ezért lehet olcsón tehetséges lovat kifogni.
+- Azonnali eladás: piaci érték 50%-a, 10 dollárra kerekítve.
+- Újsághirdetés: három ajánlat, piaci érték 65–85%-a között.
+- Vevőhirdetés: megfelelő képesség esetén piaci érték × 1,25–1,55.
+- Rendőrségi vizsga sikere: piaci érték × 1,5 vételi ajánlat.
+
+==============================================================================
+6. EMBEREK: KÉPESSÉGEK, FIZETÉS, XP ÉS FELVÉTEL
+==============================================================================
+
+KÉPESSÉGEK
+----------
+Minden embernek nyolc képessége van, egyenként 1–10 közötti értékkel:
+
+- Lovastudás. Versenypontszámban is számít.
+- Reflex. Versenypontszámban is számít.
+- Precizitás. Versenypontszámban is számít.
+- Egyensúly. Versenypontszámban is számít.
+- Taktika. Versenypontszámban is számít.
+- Oktatókészség.
+- Állatkezelés.
+- Lóismeret.
+
+A versenyen számító öt lovasképesség sorrendje: Lovastudás, Reflex,
+Precizitás, Egyensúly, Taktika. Az Oktatókészség edzésnél, az
+Állatkezelés regenerációnál, lovardánál és tenyésztésnél, a Lóismeret
+pedig a képességbecslésnél és a potenciál-megismerési pontok
+szorzójánál fontos.
+
+ÚJ EMBER GENERÁLÁSA
+-------------------
+- Véletlenszerűen kiválasztott két képesség 5–7 között indul.
+- Két képesség 2–3 között indul.
+- A maradék négy képesség 3–5 között indul.
+- Minőségi bónusz esetén minden képességhez hozzáadódhat a bónusz,
+  de az érték 1 és 10 közé szorul.
+- Két szakágban 4–20 XP kezdő lovasjártasságot kap.
+- A név és a portré neme mindig egyezik.
+
+FIZETÉS
+-------
+A fizetés progresszív: a magas képességszintek egyre drágábbak.
+
+Képességszint ára:
+- 1. szint: 0 pont.
+- 2. szint: 2 pont.
+- 3. szint: 5 pont.
+- 4. szint: 9 pont.
+- 5. szint: 14 pont.
+- 6. szint: 20 pont.
+- 7. szint: 28 pont.
+- 8. szint: 38 pont.
+- 9. szint: 52 pont.
+- 10. szint: 70 pont.
+
+Heti fizetés = kerekítve(60 + 1,6 × a nyolc képesség árának összege).
+
+Példa: ha valakinek minden képessége 5-ös, egy képesség ára 14 pont.
+Nyolc képesség összege 112. Fizetése: 60 + 1,6 × 112 = 239,2, vagyis
+239 $ hetente.
+
+- Jack fizetése 0 $.
+- A fizetés minden hét zárásakor levonódik, akkor is, ha az alkalmazott
+  éppen nem volt beosztva.
+- Képességpont elköltése után a fizetés azonnal az új képességek alapján
+  számolódik.
+
+XP ÉS KÉPESSÉGPONT
+------------------
+Következő szint XP-küszöbe = kerekítve(70 × 1,32^(szint − 1)).
+
+Példák:
+- 1. szintről 2.-ra: 70 XP.
+- 2. szintről 3.-ra: 92 XP.
+- 3. szintről 4.-re: 122 XP.
+- 4. szintről 5.-re: 161 XP.
+
+Minden szintlépés pontosan 1 szabad képességpontot ad. Egy képesség
+egy szinttel növelése pontosan 1 pontba kerül, maximum 10-es szintig.
+A pont szabadon elkölthető, nincs kötött foglalkozás.
+
+XP-források:
+- Edzés: lovanként 11 + 3 × intenzitás. Két lóval tehát kétszer jár.
+- Lovarda: alkalmazottanként 12 XP hetente, nem lovanként.
+- Regeneráció: lovanként 10 XP a csoport felügyelőjének (legfeljebb
+  két ló után, tehát legfeljebb 20 XP).
+- Tenyésztési kísérlet: 12 XP a pár felügyelőjének, siker esetén is,
+  sikertelenség esetén is, ha a kísérlet ténylegesen elindult.
+- Hivatalos verseny: 16 + 3 × max(0, 7 − helyezés).
+  1. hely 34 XP, 2. hely 31, 3. hely 28, 4. hely 25, 5. hely 22,
+  6. hely 19, 7. vagy rosszabb hely 16 XP.
+- Véletlenszerű esemény: eseménytől függően általában 14 vagy 16 XP.
+
+FELVÉTEL ÉS ELBOCSÁTÁS
+---------------------
+- Alkalmazott csak a 11. fejezettől vehető fel.
+- Cowboybarakk és szabad férőhely is kell.
+- Újságbeli álláskereső felvételi díja: heti fizetés × 1,4.
+- Saját álláshirdetésre jelentkező felvételi díja: heti fizetés × 1,2.
+- Véletlenszerű eseményből érkező jelentkező díja: heti fizetés × 1,1.
+- Felvételhez elég pénz kell a felvételi díjra.
+- Elbocsátáskor az ember beosztása és nevezése megszűnik. Csoportos
+  épületben a hozzá tartozó lovak is felszabadulnak.
+- Jack nem bocsátható el.
+
+==============================================================================
+7. EDZÉS, SZAKÁGI JÁRTASSÁG, PIHENÉS, LOVARDA ÉS TENYÉSZTÉS
+==============================================================================
+
+KÉT EDZÉSKATEGÓRIA
+------------------
+Minden körkarámnak saját, megmaradó programja van. Az oda beosztott
+összes ló ugyanazt a programot végzi.
+
+A. Képességedzés
+   Egy kiválasztott alapképességet fejleszt célzottan. Szakági XP-t nem ad.
+
+B. Szakági edzés
+   Egy kiválasztott versenyszámot gyakorol. A ló és az oktató lovas is
+   szakági XP-t kap. Alapképességet csak nagyon kis mértékben fejleszt.
+
+Fejlődési szorzók:
+- Képességedzés: alapképesség 1,00, szakági XP 0,00.
+- Szakági edzés: alapképesség 0,05, szakági XP 1,00.
+- Hivatalos verseny: alapképesség 0,05, szakági XP 1,00.
+- Lovarda és pihenés: alapképesség és szakági XP szempontjából 0.
+
+INTENZITÁS
+----------
+- 1. könnyű: fejlődési szorzó 0,62, fáradtság +10.
+- 2. normál: fejlődési szorzó 1,00, fáradtság +15.
+- 3. kemény: fejlődési szorzó 1,55, fáradtság +25.
+
+ALAPKÉPESSÉG-FEJLŐDÉS KÉPLETE
+----------------------------
+Először a játék kiszámol egy alapfejlődést:
+
+fejlődési tartalék = clamp((potenciál − aktuális érték) / 45; 0,08; 1)
+csökkenő hozadék = 1 − aktuális érték / 140
+oktatószorzó = 0,5 + 0,085 × oktatókészség + 0,025 × lovastudás
+fáradtságszorzó = 1 − fáradtság / 260
+karámszorzó = nagy karámban 1 + 0,08 × (szint − 1);
+              kis karámban 0,94 + 0,08 × (szint − 1)
+
+alapfejlődés = 2,35 × intenzitásszorzó × fejlődési tartalék
+              × csökkenő hozadék × oktatószorzó × fáradtságszorzó
+              × karámszorzó × véletlen 0,85–1,15
+
+Ha az aktuális érték már elérte a potenciált, a fejlődés 0.
+
+Képességedzésnél:
+  új érték = clamp(régi érték + alapfejlődés; 1; potenciál).
+
+Szakági edzésnél minden alapképességre külön:
+  növekedés = alapfejlődés × szakági súly / 100 × 0,05.
+
+Verseny után minden alapképességre külön:
+  növekedés = alapfejlődés × szakági súly / 100 × 0,05.
+  Versenynél az intenzitás a képletben normál, a karámszorzó 1,
+  az oktatószorzót pedig a lovas képességei adják.
+
+Példa: aktuális érték 40, potenciál 70, oktatókészség 5, lovastudás 6,
+fáradtság 20, normál intenzitás, 1. szintű nagy karám.
+- Fejlődési tartalék: (70 − 40) / 45 = 0,67.
+- Csökkenő hozadék: 1 − 40 / 140 = 0,71.
+- Oktatószorzó: 0,5 + 0,425 + 0,15 = 1,075.
+- Fáradtságszorzó: 1 − 20 / 260 = 0,92.
+- Alapfejlődés véletlen nélkül: kb. 0,83 pont egy hét képességedzésért.
+
+SZAKÁGI XP ÉS SZINTEK
+--------------------
+Egy teljes hét szakági edzés alapja 8 XP, ugyanannyi, mint
+egy hivatalos versenyen való részvétel alapja.
+
+Szakági edzésnél:
+- Oktatószorzó = 0,6 + 0,08 × oktatókészség.
+- Ló XP-je = 8 × oktatószorzó.
+- Rokon szakágak XP-je = ló XP-je × 0,35.
+- Oktató lovas XP-je = ló XP-je × 0,8.
+
+Hivatalos versenyen:
+- Ló XP-je = 8 a versenyszámban.
+- Lovas XP-je = 8 a versenyszámban.
+- Ló rokon szakági XP-je = 8 × 0,35 = 2,8.
+- Lovas rokon szakági XP-t versenyen nem kap.
+- Ranch versatilityben a Reining, Cutting, Working cow horse és Trail
+  mindegyike +8 XP-t kap lónak és lovasnak is. Így az átlaguk is +8.
+
+Szakági szintek:
+- 0. szint, Kiképzetlen: 0 XP-től 9 XP-ig.
+- 1. szint, Kezdő: 10 XP-től 31 XP-ig.
+- 2. szint, Gyakorlott: 32 XP-től 69 XP-ig.
+- 3. szint, Versenykész: 70 XP-től 124 XP-ig.
+- 4. szint, Mesteri: 125 XP-től.
+- Szakági XP maximuma 160.
+- Csak a 18 edzhető hivatalos szakág kap szakági XP-t.
+- Ranch versatilitynek nincs saját XP-je: négy szakág átlaga számít.
+- Eseményszakágaknak nincs szakági XP-jük.
+
+PIHENÉS ÉS REGENERÁCIÓ
+---------------------
+- Beosztás és nevezés nélküli ló: fáradtság -30 pont hetente.
+- Automatikus pihenésen lévő ló: szintén −30 pont hetente.
+- Regenerációs istálló felügyelő nélkül:
+  fáradtságváltozás = −42 − 3 × (szint − 1).
+- Regenerációs istálló a csoport felügyelőjével:
+  fáradtságváltozás = kerekítve(−42 − 3 × (szint − 1)
+                               − 1,4 × állatkezelés).
+  A gyorsítás csak a felügyelő saját csoportjának legfeljebb két
+  lovára érvényes; másik csoport lova alapütemben regenerálódik.
+- A regenerációs istálló ember nélkül is használható.
+- Ha a ló fáradtsága eléri a 0-t, regenerációs beosztása megszűnik.
+- Versenyre nevezett ló a verseny előtt nem kap normál pihenést.
+  A verseny fáradtsága a versenyszámtól függ.
+
+LOVARDA
+-------
+Lovardai ló csak akkor termel bevételt, ha van hozzá beosztott ember,
+és a ló nincs automatikus pihenésen.
+
+Bevétel lovanként =
+  kerekítve(42 + ((fegyelem + bátorság) / 2) × 0,85 + állatkezelés × 2).
+
+- Fáradtság: +6 pont lovanként hetente.
+- Ember XP-je: 12 XP hetente, nem lovanként.
+- Alapképesség és szakági XP lovardában nem fejlődik.
+
+TENYÉSZTÉS
+---------
+- Kísérlethez kanca, mén és a pár saját munkása kell.
+  Munkás Jack is lehet; egy ember legfeljebb egy párhoz tartozhat.
+  Előbb a munkást kell beosztani: nélküle kanca és mén sem
+  osztható be, és a munkás levételekor a pár lovai felszabadulnak
+  (a vemhes kanca kivételével).
+- Hiányzó résztvevő esetén az adott párnál kísérlet nem indul;
+  a többi pár ettől függetlenül működhet.
+- Automatikus pihenésen lévő résztvevő esetén kísérlet nem indul.
+- Szabad vagy lefoglalható főistállóbeli hely is kell a csikónak.
+- Fogantatási esély:
+  clamp(50% + 6% × (tenyészistálló szintje − 1)
+        + 2,5% × a pár felügyelőjének állatkezelése; 0%; 92%).
+- Kísérletkor a kanca és a mén fáradtsága +12 pont.
+- Sikertelen kísérlet után mindenki a helyén marad, következő héten
+  automatikusan új kísérlet történik.
+- Sikeres fogantatáskor:
+  - vemhesség hossza 10 hét;
+  - tenyésztési díj fizetendő;
+  - kanca a tenyészistállóban marad és helyet foglal;
+  - csikónak főistállóbeli hely foglalódik;
+  - mén felszabadul;
+  - felügyelő felszabadul.
+- Vemhes kanca fáradtsága hetente −18 pont.
+- Elléskor a kanca felszabadul, a csikó a főistállóba kerül.
+- Csikó felnevelési ideje 2 hét.
+- Tenyésztési lehűlés 6 hét.
+- Újszülött csikó kanca vagy mén lehet, herélt soha.
+- Csikó fajtája 50% eséllyel az apáé, 50% eséllyel az anyáé.
+- Csikó aktuális képessége potenciáljának 30–45%-áról indul.
+- Csikó szakági XP-je minden szakágban 0.
+
+ÖRÖKLŐDÉS
+---------
+Minden képesség potenciálja külön öröklődik. A szülő potenciálja három
+sávba esik: alsó harmad 0–33, középső 34–66, felső 67–100.
+A csikó potenciálja a kisorsolt sávon belül véletlen:
+- alsó sáv: 10–33;
+- középső sáv: 34–66;
+- felső sáv: 67–97.
+
+Valószínűségek (alsó / középső / felső sáv):
+- alsó + alsó: 75% / 23% / 2%.
+- alsó + középső: 45% / 45% / 10%.
+- alsó + felső: 25% / 50% / 25%.
+- középső + középső: 20% / 60% / 20%.
+- középső + felső: 10% / 45% / 45%.
+- felső + felső: 2% / 23% / 75%.
+
+A tehetségkeret a szülőktől függetlenül sorsolódik. Legendás ló utódja
+sem örökli automatikusan a legendás keretet.
+
+==============================================================================
+8. HÍRNÉV ÉS HIVATALOS VERSENYEK
+==============================================================================
+
+HÍRNÉVSZINTEK
+-------------
+- 1. szint, Ismeretlen farm: 0 ponttól. Heti versenyhelyek: 2 verseny: 2× I. helyi.
+- 2. szint, Helyben ismert farm: 25 ponttól. Heti versenyhelyek: 3 verseny: 1× II. megyei, 2× I. helyi.
+- 3. szint, Elismert farm: 80 ponttól. Heti versenyhelyek: 4 verseny: 1× III. állami, 1× II. megyei, 2× I. helyi.
+- 4. szint, Országosan ismert farm: 150 ponttól. Heti versenyhelyek: 5 verseny: 1× IV. regionális, 1× III. állami, 1× II. megyei, 2× I. helyi.
+- 5. szint, Legendás farm: 400 ponttól. Heti versenyhelyek: 6 verseny: 1× V. országos, 1× IV. regionális, 1× III. állami, 1× II. megyei, 2× I. helyi.
+
+- A hírnévszint egyben a legmagasabb elérhető presztízsszint, de a
+  hírnév önmagában nem elég (lásd a győzelmi feltételt lentebb).
+- Egyes szakágaknak külön minimum hírnévszintjük is van.
+- A kisebb versenyek magasabb szinten is megmaradnak.
+- A hírnév idővel nem csökken. Csak egyes eseménydöntések csökkenthetik.
+- Hivatalos versenyre az 5. fejezettől lehet nevezni. Utána nincs
+  történeti plafon a presztízsszinteken.
+
+GYŐZELMI FELTÉTEL SZAKÁGANKÉNT
+-----------------------------
+Rangosabb szintre csak akkor nevezhetsz egy versenyszámban, ha ugyan-
+abban a versenyszámban már van legalább egy győzelmed az eggyel
+alacsonyabb kategóriában. A feltétel minden szakágban külön számít:
+
+- Megyei galopp: megnyert helyi galopp kell hozzá.
+- Állami galopp: megnyert megyei galopp kell hozzá.
+- Regionális galopp: megnyert állami galopp kell hozzá.
+- Országos galopp: megnyert regionális galopp kell hozzá.
+- Ugyanez érvényes minden más versenyszámra is (Quarter, díjugratás,
+  reining stb.). Másik szakág győzelme nem nyitja meg a szintet.
+- Helyi versenyhez nem kell előzetes győzelem.
+- A győzelmeket a játék szakáganként és szintenként nyilvántartja;
+  régebbi mentésben a farmtrófeákból töltődik fel a nyilvántartás.
+- Ha egy rangosabb heti versenyhelyre még nincs győzelmi feltételt
+  teljesítő szakág, a helyet alacsonyabb szintű, lehetőleg még meg
+  nem nyert szakágú verseny tölti ki, hogy megszerezhesd a hiányzó
+  győzelmet. Zárolt szakágú rangosabb kártyát nem kapsz.
+- Az első, következő szintet megnyitó győzelemről a heti jelentés
+  külön sorban értesít.
+
+HÍRNÉV HIVATALOS VERSENYEN
+--------------------------
+Hírnév = helyezési alap × presztízsszint.
+
+- 1. hely: alap 4 pont.
+- 2. hely: alap 3 pont.
+- 3. hely: alap 2 pont.
+- 4. hely: alap 1 pont.
+- 5. vagy rosszabb hely: 0 pont.
+
+Példák:
+- Helyi győzelem: 4 × 1 = 4 pont.
+- Megyei második hely: 3 × 2 = 6 pont.
+- Állami győzelem: 4 × 3 = 12 pont.
+- Regionális harmadik hely: 2 × 4 = 8 pont.
+- Országos győzelem: 4 × 5 = 20 pont.
+- Ha több saját páros indul ugyanazon vagy különböző versenyeken,
+  mindegyik helyezés külön hírnevet adhat.
+
+PRESZTÍZSSZINTEK
+----------------
+I. Helyi verseny (Local)
+  Minimum hírnév: 0 pont.
+  Győzelmi feltétel: nincs.
+  Nevezési díj: 90 $ párosonként.
+  Alap díjalap: 1500 $.
+  Ellenfél-erősség célértéke: 40, versenyenként ±3 pont.
+  Győzelmi trófea: Kék díjszalag, rozettával.
+
+II. Megyei verseny (County)
+  Minimum hírnév: 25 pont.
+  Győzelmi feltétel: legalább egy győzelem ugyanabban a szakágban helyi verseny szinten.
+  Nevezési díj: 220 $ párosonként.
+  Alap díjalap: 3600 $.
+  Ellenfél-erősség célértéke: 50, versenyenként ±3 pont.
+  Győzelmi trófea: Bronz lófejes emlékplakett fa alapon.
+
+III. Állami verseny (State)
+  Minimum hírnév: 80 pont.
+  Győzelmi feltétel: legalább egy győzelem ugyanabban a szakágban megyei verseny szinten.
+  Nevezési díj: 380 $ párosonként.
+  Alap díjalap: 6500 $.
+  Ellenfél-erősség célértéke: 57, versenyenként ±3 pont.
+  Győzelmi trófea: Bronzserleg.
+
+IV. Regionális bajnokság (Regional)
+  Minimum hírnév: 150 pont.
+  Győzelmi feltétel: legalább egy győzelem ugyanabban a szakágban állami verseny szinten.
+  Nevezési díj: 650 $ párosonként.
+  Alap díjalap: 12 000 $.
+  Ellenfél-erősség célértéke: 64, versenyenként ±3 pont.
+  Győzelmi trófea: Díszes ezüstserleg.
+
+V. Országos bajnokság (National)
+  Minimum hírnév: 400 pont.
+  Győzelmi feltétel: legalább egy győzelem ugyanabban a szakágban regionális bajnokság szinten.
+  Nevezési díj: 1000 $ párosonként.
+  Alap díjalap: 22 000 $.
+  Ellenfél-erősség célértéke: 71, versenyenként ±3 pont.
+  Győzelmi trófea: Arany lószobor márványtalapzaton.
+
+DÍJALAP MÓDOSÍTÁSA
+------------------
+Tényleges díjalap = kerekítve(alap díjalap × (1 + hírnév / 500)).
+
+Példa: 100 hírnévpontnál a szorzó 1,20, vagyis a díjalap 20%-kal nagyobb.
+Bajnokságon a díjalap további 1,5-szörös, a nevezési díj 1,15-szörös,
+10 dollárra kerekítve.
+
+DÍJAK ELOSZTÁSA
+---------------
+- 1. hely: díjalap 38%-a.
+- 2. hely: díjalap 22%-a.
+- 3. hely: díjalap 14%-a.
+- 4. hely: díjalap 11%-a.
+- 5. hely: díjalap 8%-a.
+- 6. hely: díjalap 7%-a.
+- 7. vagy rosszabb hely: nincs pénzdíj.
+- A díj egész dollárra kerekítődik.
+- Ha több saját páros végez díjazott helyen, mindegyik megkapja a díját.
+
+NEVEZÉS
+-------
+- Egy versenyre legfeljebb 3 saját ló–lovas páros nevezhető.
+- Ugyanaz a ló és ugyanaz az ember egy héten csak egy versenyen indulhat.
+- Különböző lovakkal és lovasokkal több versenyre is lehet nevezni.
+- A nevezés akkor teljes, ha ló és lovas is van a párosban.
+- A nevezési díj a teljes páros összeállásakor levonódik.
+- Nevezés visszavonásakor a díj visszajár.
+- Hiányos nevezés díja hét zárásakor visszajár.
+- A nevezési díj hitelre is levonható: negatív kasszával is lehet nevezni.
+- Vemhes vagy felnevelés alatt álló ló nem nevezhető.
+- A verseny a hét zárásakor fut le. Hét közben a nevezés módosítható.
+
+==============================================================================
+9. VERSENYPONTSZÁM, ELLENFELEK, DÍJAK ÉS ESÉLYJELZÉS
+==============================================================================
+
+LÓ SZAKÁGI PONTSZÁMA
+--------------------
+Ló pontszáma = a hét alapképesség súlyozott átlaga.
+
+Képlet:
+  (Sebesség × súly + Gyorsulás × súly + Állóképesség × súly + Erő × súly
+   + Ügyesség × súly + Fegyelem × súly + Bátorság × súly) / 100.
+
+A súlyok szakáganként eltérnek, összegük hivatalos versenyen 100.
+
+LOVAS SZAKÁGI PONTSZÁMA
+-----------------------
+Lovas pontszáma = az öt lovasképesség súlyozott átlaga, 0–100 skálára
+átszámítva.
+
+Képlet:
+  (Lovastudás × 10 × súly + Reflex × 10 × súly
+   + Precizitás × 10 × súly + Egyensúly × 10 × súly
+   + Taktika × 10 × súly) / 100.
+
+Példa: ha minden lovasképesség 5-ös, a lovas pontszáma 50, bármelyik
+szakágban. Ha minden képesség 10-es, a pontszám 100.
+
+SZAKÁGI KIKÉPZETTSÉG PONTSZÁMA
+------------------------------
+Kiképzettségi pontszám =
+  (ló szakági szintje × 0,65 + lovas szakági szintje × 0,35) × 20.
+
+- Szakági szint 0–4 között lehet.
+- Maximum kiképzettségi pontszám: 80.
+- Ranch versatilityben ló és lovas szintje is a négy összetevő szakág
+  átlagos XP-jéből számolódik.
+
+TELJES VERSENYPONTSZÁM
+----------------------
+Alap pontszám =
+  ló pontszáma × lóarány
+  + lovas pontszáma × lovasarány
+  + kiképzettségi pontszám × kiképzettségi arány
+  + véletlen pontszám × véletlenarány.
+
+Végső pontszám = alap pontszám × (1 − fáradtság / 200).
+
+- A véletlen pontszám egyenletesen 0 és 100 között sorsolódik.
+- Legtöbb szakágban az arány: ló 40%, lovas 35%, kiképzettség 20%,
+  véletlen 5%.
+- Quarter szakágban: ló 48%, lovas 30%, kiképzettség 17%, véletlen 5%.
+- 0 fáradtságnál nincs pontlevonás.
+- 20 fáradtságnál a pontszám 90%-a marad meg.
+- 50 fáradtságnál a pontszám 75%-a marad meg.
+- 100 fáradtságnál a pontszám fele marad meg.
+- A mezőny sorrendjét a végső pontszám dönti el, nagyobb a jobb.
+
+Példa:
+- Ló pontszáma 55, lovas pontszáma 50.
+- Ló szakági szintje 2, lovasé 1.
+- Kiképzettségi pontszám: (2 × 0,65 + 1 × 0,35) × 20 = 33.
+- Véletlen pontszám 60, arányok 40/35/20/5.
+- Alap: 55×0,40 + 50×0,35 + 33×0,20 + 60×0,05 = 49,1.
+- 20 fáradtságnál végső pontszám: 49,1 × 0,90 = 44,19.
+
+RIVÁLIS RANCHOK
+---------------
+Nyolc állandó rivális ranch van. Mindegyiknek tíz lova és négy lovasa van.
+Nem indul mindenki mindenhol: versenyenként ranchenként legfeljebb egy
+nevezés érkezik.
+
+- Blackwood Ranch: erősségbónusz +4; specializáció: Galopp, Quarter, Akadályverseny.
+- Prairie Junction Ranch: erősségbónusz +3; specializáció: Díjugratás, Díjlovaglás, Lovastusa.
+- Coyote Wells Ranch: erősségbónusz +2; specializáció: Cutting, Working cow horse, Trail.
+- Miller Ranch: erősségbónusz +2; specializáció: Hordókerülés, Pole bending, Team roping.
+- Red Mesa Ranch: erősségbónusz +1; specializáció: Hordókerülés, Pole bending, Lasszózás.
+- Willow Bend Ranch: erősségbónusz +1; specializáció: Trail, Quarter Horse, Fogathajtás.
+- Cedar Flats Ranch: erősségbónusz +0; specializáció: Reining, Ügető, Trail.
+- Dry Creek Ranch: erősségbónusz +0; specializáció: Reining, Trail, Távlovaglás.
+
+Rivális lovak célzott átlagos képessége: 26, 30, 34, 38, 42, 46, 50, 55, 60, 66.
+Ehhez adódik a ranch erősségbónusza. Minden egyes képesség a célérték
+körül ±11 pontot szóródik, 5 és 97 közé szorítva.
+
+Rivális ló szakági XP-je:
+- Alap: (átlagos képesség − 26) × 1,15 + véletlen −6 és +10 között,
+  0 és 110 közé szorítva.
+- Specializációs szakágban további +26 és véletlen 0–18 XP, maximum 150.
+
+Rivális lovas képességei:
+- Négy lovas van ranchenként, gyengébbtől erősebbig.
+- Képesség = 3 + lovas sorszáma + kerekített(ranch erőssége / 2)
+  + véletlen −1, 0 vagy +1, 1 és 10 közé szorítva.
+- Evelyn Blackwood külön erős profil: Lovastudás 8, Reflex 7,
+  Precizitás 7, Egyensúly 8, Taktika 7, Oktatókészség 5,
+  Állatkezelés 6, Lóismeret 6.
+
+RIVÁLIS NEVEZÉS KIVÁLASZTÁSA
+----------------------------
+Ellenfél-erősség célértéke presztízsszintenként:
+- I. helyi: 40.
+- II. megyei: 50.
+- III. állami: 57.
+- IV. regionális: 64.
+- V. országos: 71.
+
+A szintek átfednek: a kiválasztott ló célértéke versenyenként ±6 pontot
+szóródik, specializációs szakágban további +2 ponttal. Ezért egy szinttel
+feljebb nem minden ellenfél sokkal jobb, a helyi mezőny viszont nem
+nyerhető meg automatikusan.
+
+Részvételi alapvalószínűség ranchenként:
+- I. helyi: 55%.
+- II. megyei: 65%.
+- III. állami: 75%.
+- IV. regionális: 85%.
+- V. országos: 95%.
+
+Módosítók:
+- Specializációs szakág: +15 százalékpont.
+- Helyi versenyen erős ranch: −6 százalékpont erősségpontonként.
+- Regionális vagy országos versenyen erős ranch:
+  +2 százalékpont erősségpontonként.
+- Végső valószínűség 15% és 98% közé szorul.
+- Egy versenyre 5–8 ellenfelet tervez a játék, de a tényleges mezőny
+  kisebb is lehet. Legalább négy ellenfél mindig indul, ha van elég ranch.
+- Ugyanaz a rivális ló vagy lovas egy héten csak egy versenyen indulhat.
+
+Rivális lovas kiválasztása:
+- Helyi versenyen a ranch leggyengébb elérhető lovasa ül fel.
+- Megyein a második leggyengébb.
+- Államin a harmadik leggyengébb.
+- Regionális és országos versenyen a legerősebb.
+
+ESÉLYJELZÉS A VERSENYABLAKBAN
+-----------------------------
+A győzelmi százalék és várható helyezés becslés, nem garancia. A játék
+a saját pontszámot az adott szint várható ellenfél-pontszámához hasonlítja.
+
+Várható ellenfél-pontszám:
+  ellenfél-erősség × lóarány
+  + várható lovaspontszám × lovasarány
+  + várható kiképzettség × kiképzettségi arány
+  + 50 × véletlenarány + 0,4.
+
+- Várható lovaspontszám: 24 + 9 × presztízsszint, 30 és 72 közé szorítva.
+- Várható kiképzettség: (ellenfél-erősség − 30) × 1,15,
+  8 és 62 közé szorítva.
+- Saját teljesítmény szórása a becslésben: 2,2 pont.
+- Ellenfél teljesítményének szórása: 4,8 pont.
+- A becslés normális eloszlással számol, ezért eltérhet a tényleges
+  riválisválasztástól és a verseny véletlenjétől.
+
+SZAKÁGI ISMERET FELFEDEZÉSE
+---------------------------
+A versenyablak fokozatosan mutatja meg, mely képességek fontosak.
+
+- 0 indulás: egy ló-képesség fontossága sem látszik.
+- 1 indulás után: a legfontosabb ló-képesség látszik.
+- 3 indulás után: a három legfontosabb ló-képesség látszik.
+- 6 indulás után: mind a hét ló-képesség látszik.
+- 8 indulás után: a két legfontosabb lovasképesség látszik.
+- 12 indulás után: mind az öt lovasképesség látszik.
+
+Fontossági címkék súly alapján:
+- 30 vagy több: nagyon fontos.
+- 18–29: fontos.
+- 8–17: közepesen fontos.
+- 1–7: kevésbé fontos.
+- 0: nem számít.
+
+TRÓFEÁK
+-------
+- Trófea csak hivatalos verseny megnyeréséért jár.
+- A trófea a farmhoz tartozik, nem az egyes lóhoz vagy lovashoz.
+- Típusa a presztízsszinttől függ.
+- 48 hetes naptári ciklusonként külön gyűjteményben szerepel.
+
+==============================================================================
+10. HIVATALOS VERSENYSZÁMOK TÁBLÁZATA
+==============================================================================
+
+Összesen 19 hivatalos versenyszám van. Ebből 18 kap saját szakági képzettséget.
+A Ranch versatility rendes hivatalos verseny, de nincs saját szakági
+képzettsége: a Reining, Cutting, Working cow horse és Trail átlaga számít.
+
+Rendszeres szakágak minden héten bekerülhetnek a kínálatba. Időszakos
+szakágak tervezett versenyként jelennek meg a naptárban, és az egyik heti
+versenyhelyet foglalják el.
+
+Galopp — rendszeres hivatalos versenyszám; saját szakági képzettséggel.
+  Táv/feladat: 1600 m. Fáradtság: +30 pont.
+  Minimum hírnévszint: 1.
+  Ló súlyai: Sebesség 40; Gyorsulás 15; Állóképesség 30; Erő 5; Ügyesség 0; Fegyelem 5; Bátorság 5.
+  Lovas súlyai: Lovastudás 25; Reflex 15; Precizitás 5; Egyensúly 20; Taktika 35.
+  Pontszámarány: ló 40%, lovas 35%, szakági kiképzettség 20%, véletlen 5%.
+  Rokon szakágak: Quarter, Akadályverseny.
+  Leírás: Hosszú vágta a megyei pályán. Aki túl korán hajrázik, a célegyenesben elfogy.
+
+Quarter — rendszeres hivatalos versenyszám; saját szakági képzettséggel.
+  Táv/feladat: 400 m. Fáradtság: +22 pont.
+  Minimum hírnévszint: 1.
+  Ló súlyai: Sebesség 35; Gyorsulás 40; Állóképesség 5; Erő 15; Ügyesség 5; Fegyelem 0; Bátorság 0.
+  Lovas súlyai: Lovastudás 25; Reflex 35; Precizitás 10; Egyensúly 20; Taktika 10.
+  Pontszámarány: ló 48%, lovas 30%, szakági kiképzettség 17%, véletlen 5%.
+  Rokon szakágak: Galopp, Quarter Horse.
+  Leírás: Negyed mérföld, egyetlen robbanás. A rajt dönti el szinte az egészet.
+
+Hordókerülés — rendszeres hivatalos versenyszám; saját szakági képzettséggel.
+  Táv/feladat: 3 hordó. Fáradtság: +24 pont.
+  Minimum hírnévszint: 1.
+  Ló súlyai: Sebesség 20; Gyorsulás 30; Állóképesség 5; Erő 10; Ügyesség 25; Fegyelem 10; Bátorság 0.
+  Lovas súlyai: Lovastudás 20; Reflex 30; Precizitás 15; Egyensúly 30; Taktika 5.
+  Pontszámarány: ló 40%, lovas 35%, szakági kiképzettség 20%, véletlen 5%.
+  Rokon szakágak: Pole bending.
+  Leírás: Három hordó, szűk ívek, porfelhő. A rodeók közönségkedvence.
+
+Pole bending — rendszeres hivatalos versenyszám; saját szakági képzettséggel.
+  Táv/feladat: 6 rúd. Fáradtság: +24 pont.
+  Minimum hírnévszint: 1.
+  Ló súlyai: Sebesség 15; Gyorsulás 20; Állóképesség 5; Erő 5; Ügyesség 35; Fegyelem 20; Bátorság 0.
+  Lovas súlyai: Lovastudás 20; Reflex 30; Precizitás 20; Egyensúly 25; Taktika 5.
+  Pontszámarány: ló 40%, lovas 35%, szakági kiképzettség 20%, véletlen 5%.
+  Rokon szakágak: Hordókerülés.
+  Leírás: Szlalom hat rúd között, oda-vissza. Egy érintés is időbe kerül.
+
+Díjugratás — rendszeres hivatalos versenyszám; saját szakági képzettséggel.
+  Táv/feladat: 12 akadály. Fáradtság: +28 pont.
+  Minimum hírnévszint: 1.
+  Ló súlyai: Sebesség 5; Gyorsulás 5; Állóképesség 5; Erő 30; Ügyesség 25; Fegyelem 15; Bátorság 15.
+  Lovas súlyai: Lovastudás 20; Reflex 15; Precizitás 30; Egyensúly 30; Taktika 5.
+  Pontszámarány: ló 40%, lovas 35%, szakági kiképzettség 20%, véletlen 5%.
+  Rokon szakágak: Lovastusa.
+  Leírás: Tizenkét akadály, hibátlan pálya a cél. A bátorság legalább annyit számít, mint az erő.
+
+Reining — rendszeres hivatalos versenyszám; saját szakági képzettséggel.
+  Táv/feladat: mintafeladat. Fáradtság: +22 pont.
+  Minimum hírnévszint: 1.
+  Ló súlyai: Sebesség 0; Gyorsulás 10; Állóképesség 5; Erő 15; Ügyesség 30; Fegyelem 35; Bátorság 5.
+  Lovas súlyai: Lovastudás 30; Reflex 15; Precizitás 35; Egyensúly 15; Taktika 5.
+  Pontszámarány: ló 40%, lovas 35%, szakági kiképzettség 20%, véletlen 5%.
+  Rokon szakágak: Díjlovaglás, Working cow horse.
+  Leírás: Csúszó megállások, pörgések, hátralépések — a western díjlovaglás.
+
+Ügető — időszakos hivatalos versenyszám; saját szakági képzettséggel.
+  Táv/feladat: 2000 m. Fáradtság: +30 pont.
+  Minimum hírnévszint: 1.
+  Ló súlyai: Sebesség 30; Gyorsulás 10; Állóképesség 25; Erő 10; Ügyesség 5; Fegyelem 20; Bátorság 0.
+  Lovas súlyai: Lovastudás 25; Reflex 15; Precizitás 15; Egyensúly 15; Taktika 30.
+  Pontszámarány: ló 40%, lovas 35%, szakági kiképzettség 20%, véletlen 5%.
+  Rokon szakágak: Galopp.
+  Leírás: Ügetésben, sulkyval. Aki vágtába vált, kiesik — fegyelem kérdése.
+
+Akadályverseny — időszakos hivatalos versenyszám; saját szakági képzettséggel.
+  Táv/feladat: 3200 m, sövények. Fáradtság: +42 pont.
+  Minimum hírnévszint: 2.
+  Ló súlyai: Sebesség 20; Gyorsulás 5; Állóképesség 25; Erő 20; Ügyesség 10; Fegyelem 5; Bátorság 15.
+  Lovas súlyai: Lovastudás 25; Reflex 20; Precizitás 10; Egyensúly 25; Taktika 20.
+  Pontszámarány: ló 40%, lovas 35%, szakági kiképzettség 20%, véletlen 5%.
+  Rokon szakágak: Galopp, Díjugratás.
+  Leírás: Vágta sövényakadályokkal. Gyorsaság és merészség egyszerre kell.
+
+Quarter Horse — időszakos hivatalos versenyszám; saját szakági képzettséggel.
+  Táv/feladat: fajtaverseny. Fáradtság: +24 pont.
+  Minimum hírnévszint: 1.
+  Ló súlyai: Sebesség 15; Gyorsulás 20; Állóképesség 5; Erő 15; Ügyesség 25; Fegyelem 15; Bátorság 5.
+  Lovas súlyai: Lovastudás 30; Reflex 20; Precizitás 25; Egyensúly 15; Taktika 10.
+  Pontszámarány: ló 40%, lovas 35%, szakági kiképzettség 20%, véletlen 5%.
+  Rokon szakágak: Quarter, Reining, Trail.
+  Leírás: Quarter Horse fajtaverseny: nyugodt, engedelmes western mozgás és hibátlan bemutatás a bírák előtt.
+
+Díjlovaglás — időszakos hivatalos versenyszám; saját szakági képzettséggel.
+  Táv/feladat: négyszög. Fáradtság: +20 pont.
+  Minimum hírnévszint: 1.
+  Ló súlyai: Sebesség 0; Gyorsulás 0; Állóképesség 5; Erő 15; Ügyesség 35; Fegyelem 40; Bátorság 5.
+  Lovas súlyai: Lovastudás 35; Reflex 5; Precizitás 40; Egyensúly 15; Taktika 5.
+  Pontszámarány: ló 40%, lovas 35%, szakági kiképzettség 20%, véletlen 5%.
+  Rokon szakágak: Reining.
+  Leírás: Csendes precizitás a négyszögben. Minden átmenet számít.
+
+Lovastusa — időszakos hivatalos versenyszám; saját szakági képzettséggel.
+  Táv/feladat: 3 részfeladat. Fáradtság: +45 pont.
+  Minimum hírnévszint: 2.
+  Ló súlyai: Sebesség 15; Gyorsulás 5; Állóképesség 20; Erő 20; Ügyesség 15; Fegyelem 10; Bátorság 15.
+  Lovas súlyai: Lovastudás 25; Reflex 15; Precizitás 20; Egyensúly 25; Taktika 15.
+  Pontszámarány: ló 40%, lovas 35%, szakági kiképzettség 20%, véletlen 5%.
+  Rokon szakágak: Díjugratás, Díjlovaglás.
+  Leírás: Díjlovaglás, terep és ugrás egy hétvégén. A legsokoldalúbb lovak versenye.
+
+Távlovaglás — időszakos hivatalos versenyszám; saját szakági képzettséggel.
+  Táv/feladat: 80 km. Fáradtság: +62 pont.
+  Minimum hírnévszint: 2.
+  Ló súlyai: Sebesség 10; Gyorsulás 0; Állóképesség 55; Erő 5; Ügyesség 5; Fegyelem 15; Bátorság 10.
+  Lovas súlyai: Lovastudás 25; Reflex 5; Precizitás 10; Egyensúly 10; Taktika 50.
+  Pontszámarány: ló 40%, lovas 35%, szakági kiképzettség 20%, véletlen 5%.
+  Rokon szakágak: Galopp.
+  Leírás: Hajnalban indulnak, alkonyatkor érnek célba. A tempóbeosztás a lovas művészete.
+
+Fogathajtás — időszakos hivatalos versenyszám; saját szakági képzettséggel.
+  Táv/feladat: akadálypálya. Fáradtság: +30 pont.
+  Minimum hírnévszint: 1.
+  Ló súlyai: Sebesség 5; Gyorsulás 5; Állóképesség 15; Erő 30; Ügyesség 15; Fegyelem 25; Bátorság 5.
+  Lovas súlyai: Lovastudás 30; Reflex 15; Precizitás 30; Egyensúly 5; Taktika 20.
+  Pontszámarány: ló 40%, lovas 35%, szakági kiképzettség 20%, véletlen 5%.
+  Rokon szakágak: Trail.
+  Leírás: Egyesfogat az akadálypályán. A hajtó keze és a ló ereje összjátéka.
+
+Cutting — időszakos hivatalos versenyszám; saját szakági képzettséggel.
+  Táv/feladat: marhacsorda. Fáradtság: +28 pont.
+  Minimum hírnévszint: 1.
+  Ló súlyai: Sebesség 5; Gyorsulás 30; Állóképesség 5; Erő 10; Ügyesség 30; Fegyelem 5; Bátorság 15.
+  Lovas súlyai: Lovastudás 20; Reflex 35; Precizitás 5; Egyensúly 15; Taktika 25.
+  Pontszámarány: ló 40%, lovas 35%, szakági kiképzettség 20%, véletlen 5%.
+  Rokon szakágak: Working cow horse, Lasszózás.
+  Leírás: Egy marhát kell kiválasztani és elválasztani a csordától. A ló ösztöne dönt.
+
+Working cow horse — időszakos hivatalos versenyszám; saját szakági képzettséggel.
+  Táv/feladat: marhával. Fáradtság: +32 pont.
+  Minimum hírnévszint: 2.
+  Ló súlyai: Sebesség 10; Gyorsulás 25; Állóképesség 10; Erő 10; Ügyesség 25; Fegyelem 10; Bátorság 10.
+  Lovas súlyai: Lovastudás 25; Reflex 30; Precizitás 15; Egyensúly 15; Taktika 15.
+  Pontszámarány: ló 40%, lovas 35%, szakági kiképzettség 20%, véletlen 5%.
+  Rokon szakágak: Cutting, Reining.
+  Leírás: Reining-mintafeladat és marhamunka egyben, a ranchlovak vizsgája.
+
+Lasszózás — időszakos hivatalos versenyszám; saját szakági képzettséggel.
+  Táv/feladat: borjú. Fáradtság: +26 pont.
+  Minimum hírnévszint: 1.
+  Ló súlyai: Sebesség 15; Gyorsulás 25; Állóképesség 5; Erő 15; Ügyesség 15; Fegyelem 20; Bátorság 5.
+  Lovas súlyai: Lovastudás 20; Reflex 30; Precizitás 25; Egyensúly 10; Taktika 15.
+  Pontszámarány: ló 40%, lovas 35%, szakági kiképzettség 20%, véletlen 5%.
+  Rokon szakágak: Team roping, Cutting.
+  Leírás: Borjúfogás lasszóval, időre. A ló megállása fél siker.
+
+Team roping — időszakos hivatalos versenyszám; saját szakági képzettséggel.
+  Táv/feladat: páros. Fáradtság: +26 pont.
+  Minimum hírnévszint: 1.
+  Ló súlyai: Sebesség 15; Gyorsulás 25; Állóképesség 5; Erő 15; Ügyesség 20; Fegyelem 15; Bátorság 5.
+  Lovas súlyai: Lovastudás 20; Reflex 30; Precizitás 25; Egyensúly 10; Taktika 15.
+  Pontszámarány: ló 40%, lovas 35%, szakági kiképzettség 20%, véletlen 5%.
+  Rokon szakágak: Lasszózás.
+  Leírás: Két lovas, egy marha, két lasszó. Az összhang mindent eldönt.
+
+Trail — időszakos hivatalos versenyszám; saját szakági képzettséggel.
+  Táv/feladat: akadályösvény. Fáradtság: +20 pont.
+  Minimum hírnévszint: 1.
+  Ló súlyai: Sebesség 0; Gyorsulás 0; Állóképesség 10; Erő 10; Ügyesség 25; Fegyelem 30; Bátorság 25.
+  Lovas súlyai: Lovastudás 30; Reflex 10; Precizitás 30; Egyensúly 15; Taktika 15.
+  Pontszámarány: ló 40%, lovas 35%, szakági kiképzettség 20%, véletlen 5%.
+  Rokon szakágak: Quarter Horse, Fogathajtás.
+  Leírás: Kapuk, hidak, vízátkelés — nyugodt, megbízható lovaknak való pálya.
+
+Ranch versatility — időszakos hivatalos versenyszám; saját szakági képzettség nélkül, négy szakág átlagával.
+  Táv/feladat: 5 részfeladat. Fáradtság: +34 pont.
+  Minimum hírnévszint: 2.
+  Ló súlyai: Sebesség 10; Gyorsulás 15; Állóképesség 10; Erő 15; Ügyesség 20; Fegyelem 20; Bátorság 10.
+  Lovas súlyai: Lovastudás 30; Reflex 15; Precizitás 25; Egyensúly 15; Taktika 15.
+  Pontszámarány: ló 40%, lovas 35%, szakági kiképzettség 20%, véletlen 5%.
+  Rokon szakágak: nincs.
+  Összetevő szakágak: Reining, Cutting, Working cow horse, Trail.
+  Leírás: Öt részfeladat a ranchmunka minden oldaláról. Saját szakági képzettsége nincs: a Reining, a Cutting, a Working cow horse és a Trail jártasságának átlaga számít, lónak és lovasnak is.
+
+
+==============================================================================
+11. CSAK ESEMÉNYKÉNT SZEREPLŐ LOVAS DOLGOK
+==============================================================================
+
+Összesen 11 ilyen lovas dolog van. Ezek nem hivatalos versenyek,
+nincs szakági képzettségük, nem szerepelnek előre a naptárban, és nem
+lehet rájuk körkarámban szakági edzést beállítani.
+
+Három csoportjuk van:
+
+A. Csak lovat kérnek, a ló képességei döntenek:
+   Lovasíjászat, Lovastorna, Trükklovaglás, Pólótorna, Súlyhúzó verseny.
+   A szervezők adják a lovast vagy kezelőt; Jack és az alkalmazottak
+   nem űzik ezeket a sportokat.
+
+B. Lovat és lovast kérnek, képesség nem számít:
+   Vándorcirkusz, Westernfilm-forgatás, Wild West Show, Városi
+   felvonulás, Marhaterelés. A megjelenésért garantált díj jár.
+
+C. Rendőrségi alkalmassági vizsga:
+   Csak lovat kér. Pénzdíj nincs. Siker esetén vételi ajánlat érkezik
+   a piaci érték másfélszereséért, plusz 3 hírnévpont jár.
+
+KÉPESSÉG ALAPJÁN DÖNTŐ ESEMÉNYEK MATEKJA
+---------------------------------------
+Eseménypontszám = ló súlyozott képességpontszáma
+                  − fáradtság × 0,04
+                  + véletlen −8 és +8 között.
+
+- A ló fáradtsága az esemény költségével még a pontszámítás előtt nő,
+  ezért a képletben már az esemény utáni fáradtság szerepel.
+- Siker, ha az eseménypontszám eléri a szakág küszöbét.
+- Kiemelkedő siker, ha legalább küszöb + 12 pontot ér el.
+- Kiemelkedő sikernél a pénzdíj 1,5-szörös, a hírnév +2 ponttal több.
+- Kudarc esetén költségtérítés jár: alapdíj 20%-a, 10 dollárra kerekítve.
+- Rendőrségi vizsgán kudarc esetén nincs ajánlat és nincs költségtérítés.
+- Az eseményablakban mutatott százalék becslés. Logisztikus képlettel
+  készül: 1 / (1 + e^(−(pontszám − küszöb) / 4)), 3% és 97% közé szorítva.
+  A tényleges sorsolás egyenletes −8 és +8 közötti véletlent használ,
+  ezért a mutatott százalék közelítő érték.
+
+MEGJELENÉSES ESEMÉNYEK
+----------------------
+- Ló és ember együtt kell.
+- Sem ló-, sem emberképesség nem számít.
+- A díj és hírnév garantált.
+- Az ember 14 XP-t kap.
+- A ló fáradtsága az esemény táblázatában szereplő értékkel nő.
+- A normál heti beosztás megmarad.
+
+Lovasíjászat — csak véletlenszerű esemény; csak lovat kér, a ló képességei döntenek.
+  Táv/feladat: íjászpálya. Fáradtság: +28 pont.
+  Minimum hírnévszint: 2.
+  Ló súlyai: Sebesség 20; Gyorsulás 15; Állóképesség 10; Erő 5; Ügyesség 20; Fegyelem 20; Bátorság 10.
+  Lovas súlyai: Lovastudás 0; Reflex 0; Precizitás 0; Egyensúly 0; Taktika 0.
+  Siker küszöbe: 42 pont.
+  Alapdíj: 650 $. Hírnév siker esetén: +4.
+  Leírás: A lovasíjász csapat lovat keres a bemutatójához — a saját embereink nem űzik ezt a sportot, az íjászt ők hozzák. A ló gyorsasága, ügyessége és fegyelme dönt.
+
+Lovastorna — csak véletlenszerű esemény; csak lovat kér, a ló képességei döntenek.
+  Táv/feladat: kör. Fáradtság: +30 pont.
+  Minimum hírnévszint: 1.
+  Ló súlyai: Sebesség 0; Gyorsulás 5; Állóképesség 15; Erő 20; Ügyesség 30; Fegyelem 20; Bátorság 10.
+  Lovas súlyai: Lovastudás 0; Reflex 0; Precizitás 0; Egyensúly 0; Taktika 0.
+  Siker küszöbe: 40 pont.
+  Alapdíj: 550 $. Hírnév siker esetén: +3.
+  Leírás: A lovastornászok nyugodt, egyenletes mozgású lovat keresnek — a tornászokat ők hozzák, a mi embereink nem űzik ezt a sportot. A ló ügyessége, ereje és fegyelme dönt.
+
+Trükklovaglás — csak véletlenszerű esemény; csak lovat kér, a ló képességei döntenek.
+  Táv/feladat: bemutató. Fáradtság: +30 pont.
+  Minimum hírnévszint: 1.
+  Ló súlyai: Sebesség 10; Gyorsulás 20; Állóképesség 5; Erő 15; Ügyesség 30; Fegyelem 5; Bátorság 15.
+  Lovas súlyai: Lovastudás 0; Reflex 0; Precizitás 0; Egyensúly 0; Taktika 0.
+  Siker küszöbe: 42 pont.
+  Alapdíj: 700 $. Hírnév siker esetén: +4.
+  Leírás: A trükklovasok látványos, fordulékony lovat keresnek a mutatványaikhoz — a mi embereink nem űzik ezt a sportot. A ló ügyessége és gyorsulása dönt.
+
+Pólótorna — csak véletlenszerű esemény; csak lovat kér, a ló képességei döntenek.
+  Táv/feladat: mérkőzés. Fáradtság: +38 pont.
+  Minimum hírnévszint: 3.
+  Ló súlyai: Sebesség 25; Gyorsulás 25; Állóképesség 15; Erő 5; Ügyesség 20; Fegyelem 5; Bátorság 5.
+  Lovas súlyai: Lovastudás 0; Reflex 0; Precizitás 0; Egyensúly 0; Taktika 0.
+  Siker küszöbe: 48 pont.
+  Alapdíj: 1100 $. Hírnév siker esetén: +5.
+  Leírás: A vendég pólócsapat lovat bérelne a mérkőzésre — a játékosokat ők hozzák, a mi embereink nem űzik ezt a sportot. A ló sebessége, gyorsulása és fordulékonysága dönt.
+
+Súlyhúzó verseny — csak véletlenszerű esemény; csak lovat kér, a ló képességei döntenek.
+  Táv/feladat: szán. Fáradtság: +36 pont.
+  Minimum hírnévszint: 1.
+  Ló súlyai: Sebesség 0; Gyorsulás 5; Állóképesség 20; Erő 55; Ügyesség 0; Fegyelem 10; Bátorság 10.
+  Lovas súlyai: Lovastudás 0; Reflex 0; Precizitás 0; Egyensúly 0; Taktika 0.
+  Siker küszöbe: 44 pont.
+  Alapdíj: 800 $. Hírnév siker esetén: +3.
+  Leírás: A vásártéri súlyhúzáshoz erős lovat keresnek, a hajtót ők adják. Nyers erő és kitartás dönt, szakági képzettség nem számít.
+
+Vándorcirkusz — csak véletlenszerű esemény; lovat és lovast kér, képesség nem számít.
+  Táv/feladat: porond. Fáradtság: +18 pont.
+  Minimum hírnévszint: 1.
+  Ló súlyai: Sebesség 0; Gyorsulás 0; Állóképesség 0; Erő 0; Ügyesség 0; Fegyelem 0; Bátorság 0.
+  Lovas súlyai: Lovastudás 0; Reflex 0; Precizitás 0; Egyensúly 0; Taktika 0.
+  Alapdíj: 450 $. Hírnév siker esetén: +4.
+  Leírás: A vándorcirkusz porondjára hívják a farmot: elég, ha a ló egy lovassal együtt megjelenik, képesség nem számít.
+
+Westernfilm-forgatás — csak véletlenszerű esemény; lovat és lovast kér, képesség nem számít.
+  Táv/feladat: forgatási nap. Fáradtság: +16 pont.
+  Minimum hírnévszint: 1.
+  Ló súlyai: Sebesség 0; Gyorsulás 0; Állóképesség 0; Erő 0; Ügyesség 0; Fegyelem 0; Bátorság 0.
+  Lovas súlyai: Lovastudás 0; Reflex 0; Precizitás 0; Egyensúly 0; Taktika 0.
+  Alapdíj: 950 $. Hírnév siker esetén: +3.
+  Leírás: Filmstáb érkezett a megyébe, és lovat lovassal keresnek egy jelenethez. A megjelenésért fizetnek, képesség nem számít.
+
+Wild West Show — csak véletlenszerű esemény; lovat és lovast kér, képesség nem számít.
+  Táv/feladat: bemutató. Fáradtság: +20 pont.
+  Minimum hírnévszint: 2.
+  Ló súlyai: Sebesség 0; Gyorsulás 0; Állóképesség 0; Erő 0; Ügyesség 0; Fegyelem 0; Bátorság 0.
+  Lovas súlyai: Lovastudás 0; Reflex 0; Precizitás 0; Egyensúly 0; Taktika 0.
+  Alapdíj: 750 $. Hírnév siker esetén: +5.
+  Leírás: A legendás vándorshow bemutatójára hívják a farmot: elég, ha a ló egy lovassal együtt megjelenik, képesség nem számít.
+
+Városi felvonulás — csak véletlenszerű esemény; lovat és lovast kér, képesség nem számít.
+  Táv/feladat: főutca. Fáradtság: +12 pont.
+  Minimum hírnévszint: 1.
+  Ló súlyai: Sebesség 0; Gyorsulás 0; Állóképesség 0; Erő 0; Ügyesség 0; Fegyelem 0; Bátorság 0.
+  Lovas súlyai: Lovastudás 0; Reflex 0; Precizitás 0; Egyensúly 0; Taktika 0.
+  Alapdíj: 250 $. Hírnév siker esetén: +5.
+  Leírás: A város ünnepi felvonulására hívják a farmot: zászlók, zenekar, tömeg. Elég megjelenni lóval és lovassal, képesség nem számít.
+
+Marhaterelés — csak véletlenszerű esemény; lovat és lovast kér, képesség nem számít.
+  Táv/feladat: egész nap. Fáradtság: +30 pont.
+  Minimum hírnévszint: 1.
+  Ló súlyai: Sebesség 0; Gyorsulás 0; Állóképesség 0; Erő 0; Ügyesség 0; Fegyelem 0; Bátorság 0.
+  Lovas súlyai: Lovastudás 0; Reflex 0; Precizitás 0; Egyensúly 0; Taktika 0.
+  Alapdíj: 780 $. Hírnév siker esetén: +2.
+  Leírás: A szomszéd birtokról marhát kell áthajtani a legelőre, jó fizetségért. Elég, ha a ló egy lovassal együtt megjelenik, képesség nem számít.
+
+Rendőrségi alkalmassági vizsga — csak véletlenszerű esemény; csak lovat kér, siker esetén vételi ajánlat jár.
+  Táv/feladat: vizsgapálya. Fáradtság: +24 pont.
+  Minimum hírnévszint: 2.
+  Ló súlyai: Sebesség 10; Gyorsulás 10; Állóképesség 15; Erő 15; Ügyesség 15; Fegyelem 20; Bátorság 15.
+  Lovas súlyai: Lovastudás 0; Reflex 0; Precizitás 0; Egyensúly 0; Taktika 0.
+  Siker küszöbe: 46 pont.
+  Alapdíj: 0 $. Hírnév siker esetén: +0 (a rendőrségi siker külön +3 hírnevet ad).
+  Leírás: A seriff hivatala szolgálati lovakat válogat: bátorság és fegyelem a mérce. Pénzdíj nincs — aki átmegy a vizsgán, arra vételi ajánlatot tesznek a piaci érték másfélszereséért.
+
+
+==============================================================================
+12. VÉLETLENSZERŰ ESEMÉNYEK
+==============================================================================
+
+GYAKORISÁG ÉS IDŐZÍTÉS
+---------------------
+- Minden héten 30% eséllyel történik véletlenszerű esemény.
+- Ha történik, a hét 15–85%-a közötti véletlen pillanatban jelenik meg.
+- Szünet alatt nem generálódik.
+- Egyszerre csak egy esemény lehet aktív.
+- Az esemény nem szerepel előre a naptárban.
+- Azonnal dönteni kell róla; nem tehető félre.
+- A résztvevők normál heti beosztása megmarad.
+- Az esemény hatása azonnali, hét zárásakor nem ismétlődik.
+
+MELYIK ESEMÉNY JÖN?
+-------------------
+- Ha van elérhető eseményszakág, 55% eséllyel abból sorsol a játék.
+- Az elérhető eseményszakágak közül egyenletesen választ.
+- Eseményszakág csak akkor jöhet, ha a farm hírnévszintje eléri a
+  szakág minimumát, és van legalább egy ló.
+- Rendőrségi vizsga csak akkor jöhet, ha a lóeladás már fel van oldva,
+  vagyis a 9. fejezet küldetése már felvehető vagy teljesült.
+- Ha nem eseményszakág jön, általános esemény sorsolódik.
+
+ÁLTALÁNOS ESEMÉNYEK
+-------------------
+Az általános események közül egyenletesen választ a játék. A rivális
+ajánlata csak akkor szerepel a lehetőségek között, ha van alkalmazott.
+
+- Helyi lovasrendezvény: ló és ember kell. +350 $, +4 hírnév,
+  ló fáradtsága +10, ember +14 XP.
+- Szomszéd kérése: ember kell. +520 $, ember +16 XP.
+- Kedvezményes építkezés: következő építés vagy fejlesztés 25%-kal
+  olcsóbb. A kedvezmény felhasználásig megmarad.
+- Különleges lóajánlat: jó minőségű ló kerül az újságba piaci értéke
+  62%-áért, két hétre.
+- Ígéretes alkalmazott jelentkezik: minőségi bónusszal generált ember
+  kerül az álláskeresők közé, felvételi díja fizetése 1,1-szerese,
+  két hétig elérhető.
+- Váratlan kiadás: javítás −450 $. Halogatáskor −2 hírnév.
+- Rivális ajánlata: marasztaló bónusz −500 $. Ha nem fizetsz, 55%
+  eséllyel a legjobb alkalmazott egy hétig nem elérhető, beosztása és
+  nevezése megszűnik. Jack nem csábítható el.
+- Nyugodt nap: minden ló fáradtsága −12 pont.
+
+Kihagyáskor a legtöbb eseménynél nincs büntetés. Kivétel a váratlan
+kiadás halogatása és a rivális ajánlata.
+
+==============================================================================
+13. ÚJSÁG, LÓVÉTEL, LÓELADÁS, ÁLLÁSKERESŐK ÉS VEVŐK
+==============================================================================
+
+ELADÓ LOVAK AZ ÚJSÁGBAN
+-----------------------
+- Egyszerre legfeljebb öt eladó ló szerepel.
+- Minden hirdetés 1–3 hétig marad.
+- Hét zárásakor a lejárt hirdetések eltűnnek, és új lovak érkeznek,
+  amíg újra öt hirdetés nem lesz.
+- Ló minőségi bónusza általában véletlen −3 és +6 között van.
+- 3. hírnévszinttől 30% eséllyel további +5 minőségi bónuszt kap.
+- Ár = piaci érték × véletlen 0,72–1,32, 10 dollárra kerekítve.
+- Lóvétel a 9. fejezettől lehetséges.
+- Vételhez szabad főistállóbeli hely és elég pénz kell.
+  A vemhes kancák csikóhely-foglalásai is számítanak.
+
+LÓELADÁS
+--------
+- Lóeladás a 9. fejezettől lehetséges.
+- Vemhes kanca nem adható el és nem hirdethető meg.
+- Azonnali eladás: piaci érték 50%-a.
+- Újsághirdetés: három ajánlat érkezik.
+- Ajánlatok összege: piaci érték 65–85%-a, 10 dollárra kerekítve.
+- Érkezési késés: a 0, 1, 2, 3, 4 hetes lehetőségek közül három
+  különböző érték sorsolódik.
+- Ajánlat elfogadható vagy elutasítható. Hirdetés visszavonható.
+- Eladáskor a ló beosztása, nevezése és hirdetése megszűnik.
+- Ugyanaz a ló nem adható el kétszer.
+
+VEVŐK HIRDETÉSEI
+----------------
+- Egyszerre legfeljebb három vevőhirdetés szerepel.
+- Egy hirdetés 2–4 hétig maradhat.
+- Felár: piaci érték × véletlen 1,25–1,55, 10 dollárra kerekítve.
+- Csak akkor adható el ló a vevőnek, ha a keresett képessége eléri
+  a minimumot.
+
+- Willow Bend-i lovasiskola: Fegyelem legalább 55. „Nyugodt, fegyelmezett lovat keresünk tanulók mellé.”
+- Red Mesa ranch: Erő legalább 55. „Erős és kitartó munkalóra van szükségünk a tereléshez.”
+- Coyote Wells rodeócsapat: Gyorsulás legalább 58. „Gyorsulásban kiváló lovat keresünk hordókerüléshez.”
+- Prairie Junction postakocsi-társaság: Állóképesség legalább 58. „Állóképes, megbízható lovat vennénk hosszú utakra.”
+- Cedar Flats lovasklub: Ügyesség legalább 55. „Ügyes, fordulékony lovat keresünk díjugratáshoz.”
+- Dry Creek versenytársaság: Sebesség legalább 60. „Sebességben kiemelkedő lovat keresünk, jó árat fizetünk.”
+- Fort Laramie seriffhivatala: Bátorság legalább 55. „Bátor, nyugodt szolgálati lovat keresünk.”
+
+ÁLLÁSKERESŐK
+------------
+- Az újságban általában 4–5 álláskereső közül lehet választani.
+- Egy álláskereső hirdetése 2–4 hétig marad.
+- 3. hírnévszinttől 40% eséllyel minőségi bónuszt kap az új jelentkező.
+- Felvételi díj álláskeresőnél: heti fizetés × 1,4.
+
+SAJÁT ÁLLÁSHIRDETÉS
+------------------
+- Feladás ára: 120 $.
+- Álláshirdetés a 11. fejezettől adható fel.
+- Aktív hirdetésnél minden hét zárásakor 55% eséllyel érkezik jelentkező.
+- Jelentkező három hétig elérhető.
+- Felvételi díja heti fizetése × 1,2.
+- Hirdetés bármikor visszavonható. A feladási díj nem jár vissza.
+
+HÍREK
+-----
+- A helyi hírek legfeljebb 24 bejegyzést őriznek meg.
+- Hír készül például hírnévszint-lépésről, győzelemről, csikó
+  születéséről, történeti fejezet teljesítéséről és rendőrségi ajánlatról.
+
+==============================================================================
+14. PÉNZÜGYEK ÉS HETI ELŐREJELZÉS
+==============================================================================
+
+HETI FIX KIADÁSOK
+-----------------
+- Alkalmazotti fizetések összege. Jack fizetése 0 $.
+- Lovak ellátása: lovanként 38 $ hetente.
+- Ellátást minden saját ló után fizetni kell, beosztástól függetlenül.
+
+HETI FIX BEVÉTEL
+----------------
+- Csak a lovardai vendéglovagoltatás számít fix bevételnek.
+- Csak emberrel ellátott, nem automatikus pihenésen lévő lovardai ló
+  termel bevételt.
+
+ELŐREJELZÉS KÉPLETE
+-------------------
+Heti haszon vagy veszteség = lovardai bevétel − fizetések − ellátás.
+Várható kassza = jelenlegi pénz + heti haszon vagy veszteség.
+
+Az előrejelzés nem tartalmazza:
+- versenydíjakat;
+- nevezési díjakat;
+- történeti jutalmakat;
+- lóvételt vagy lóeladást;
+- építést vagy fejlesztést;
+- felvételi díjat;
+- tenyésztési díjat;
+- véletlenszerű események pénzhatását.
+
+NEGATÍV KASSZA
+--------------
+- A kassza mehet mínuszba fizetések, ellátás vagy nevezési díj miatt.
+- Versenyre negatív kasszával is lehet nevezni, hitelre.
+- Építeni, lovat venni, alkalmazottat felvenni és álláshirdetést
+  feladni csak elég pénz esetén lehet.
+- Nincs külön kamat, hitelkeret vagy csődeljárás.
+
+PÉNZÜGYI NAPLÓ
+--------------
+- A legutóbbi 100 pénzügyi tétel marad meg.
+- Eredménynapló: legutóbbi 80 versenyeredmény.
+- Ló saját eredményei: legutóbbi 14.
+- Ember saját eredményei: legutóbbi 14.
+- Farmtrófeák: legutóbbi 400.
+
+==============================================================================
+15. TÖRTÉNETI KÜLDETÉSEK ÉS ZÁROLÁSOK
+==============================================================================
+
+A történet prológusból, 53 fejezetből és epilógusból áll. Minden
+fejezethez egy párbeszédes jelenet és egy játékmeneti küldetés tartozik.
+A párbeszéd megelőzi a feladatot. A válaszlehetőségek a reakciót
+változtatják, a történet végkimenetelét nem.
+
+MINDEN KÜLDETÉST KÜLÖN KELL TELJESÍTENI
+---------------------------------------
+- A küldetés haladása a fejezet párbeszédének lezárása után indul.
+- A játék ekkor rögzíti a kiinduló számlálókat. Ezt hívjuk baseline-nak.
+- Korábban elért edzés, versenyzés, győzelem, vásárlás, felvétel,
+  építés vagy megszerzett hírnévpont nem számít bele a számlálós célba.
+- Állapothoz kötött célnál, például épületszintnél vagy már elért
+  hírnévszintnél, a jelenlegi állapot számít. Ha már teljesült, a
+  küldetés akkor is kiíródik, és csak a következő hét zárásakor zárul
+  le jutalommal; nem tűnik el azonnal a párbeszéd után.
+- Felületi jelzőnél, például istálló vagy tulajdonosi ház megnyitásánál,
+  a megnyitást a küldetés felvétele után kell elvégezni.
+- A 17. fejezetben előbb hivatalos versenyt kell befejezni, utána kell
+  megnyitni a főistállót. A verseny előtti istállónyitás nem zárja ki
+  a verseny utáni regisztrálást.
+- A történet befejezése után korlátlan szabad játék következik.
+
+ZÁROLÁSOK
+---------
+- Hivatalos versenynevezés: 5. fejezettől. Utána presztízsszintet a
+  hírnév és a szakágankénti győzelmi feltétel szabályoz.
+- Ló vásárlása és eladása: 9. fejezettől.
+- Cowboybarakk megépítése: 10. fejezettől.
+- Alkalmazott felvétele és álláshirdetés: 11. fejezettől.
+- Lovarda megépítése: 13. fejezettől.
+- Tenyészistálló megépítése: 14. fejezettől.
+- Kis körkarámok megépítése: 15. fejezettől.
+- Regenerációs istálló megépítése: 23. fejezettől.
+- Épületzárolás csak az első megépítésre vonatkozik.
+
+FEJEZETEK, KÜLDETÉSEK ÉS JUTALMAK
+--------------------------------
+A párbeszédek teljes szövege külön fájlban van:
+ROCKRIDGE-RANCH-fokuldetesek.txt.
+
+Prológus — Az ügyvédi iroda
+  Küldetés: Érkezz meg a Rockridge Ranchra.
+  Jutalom: —.
+
+1. fejezet — Hazatérés
+  Küldetés: Nyisd meg Rusty adatlapját a főistállóban.
+  Jutalom: 100 $.
+
+2. fejezet — A sámli
+  Küldetés: Edzd Rustyt egy hétig a nagy körkarámban.
+  Jutalom: 150 $.
+
+3. fejezet — Az egyik irány
+  Küldetés: Végezz egy hét képességedzést bármelyik lóval.
+  Jutalom: 150 $.
+
+4. fejezet — A műhelyből keresnek
+  Küldetés: Végezz egy hét szakági edzést egy választott versenyszámra.
+  Jutalom: 200 $.
+
+5. fejezet — A nevezési díj
+  Küldetés: Indulj el egy hivatalos versenyen.
+  Jutalom: 200 $.
+
+6. fejezet — A fiókigazgató
+  Küldetés: Legyen legalább 500 dollár a kasszában.
+  Jutalom: 250 $.
+
+7. fejezet — A másik oldal
+  Küldetés: Zárj egy hetet magasabb egyenleggel, mint amennyivel kezdted.
+  Jutalom: 250 $.
+
+8. fejezet — A szomszéd kislány
+  Küldetés: Szerezz egy dobogós helyezést hivatalos versenyen.
+  Jutalom: 300 $.
+
+9. fejezet — A szabad boksz
+  Küldetés: Legyen legalább két saját lovad. Eladó lovakat az újságban találsz.
+  Jutalom: 300 $.
+
+10. fejezet — A régi priccsek
+  Küldetés: Legyen legalább első szintű cowboybarakkod.
+  Jutalom: 350 $.
+
+11. fejezet — Még két kéz
+  Küldetés: Vegyél fel egy alkalmazottat az újságból.
+  Jutalom: 350 $.
+
+12. fejezet — Két nyereg
+  Küldetés: Egy héten két különböző ló eddzen, akár egy körkarámban.
+  Jutalom: 400 $.
+
+13. fejezet — Az első vendég
+  Küldetés: Legyen működő lovardád, és ossz be oda egy lovat egy hétre.
+  Jutalom: 400 $.
+
+14. fejezet — A csikó helye
+  Küldetés: Teljesíts két lóhetet a lovardában, vagy szerezz egy hivatalos győzelmet.
+  Jutalom: 450 $.
+
+15. fejezet — Külön munka
+  Küldetés: Legyen legalább egy kis körkarámod, vagy végezz három szakági edzést.
+  Jutalom: 450 $.
+
+16. fejezet — Nagyobb tervek
+  Küldetés: Legyen három lovad vagy két alkalmazottad.
+  Jutalom: 500 $.
+
+17. fejezet — A patakon túl
+  Küldetés: Fejezz be egy hivatalos versenyt, majd nyisd meg a főistállót.
+  Jutalom: 500 $.
+
+18. fejezet — A heveder
+  Küldetés: Végezz egy hét edzést Jackkel.
+  Jutalom: 550 $.
+
+19. fejezet — A toll
+  Küldetés: Nyisd meg a tulajdonosi házat.
+  Jutalom: 550 $.
+
+20. fejezet — Amit Tom mondott
+  Küldetés: Zárj egy hetet nyereséggel, vagy gyűjts 500 dollár versenydíjat.
+  Jutalom: 600 $.
+
+21. fejezet — Earl beszéde
+  Küldetés: Indíts egy alkalmazottat hivatalos versenyen.
+  Jutalom: 600 $.
+
+22. fejezet — A bejelentés
+  Küldetés: A saját lovaid átlagos erőnléte érje el a 80%-ot.
+  Jutalom: 650 $.
+
+23. fejezet — A hűvös boksz
+  Küldetés: Legyen legalább első szintű regenerációs istállód.
+  Jutalom: 650 $.
+
+24. fejezet — Csendes műszak
+  Küldetés: Ossz be egy lovat és egy alkalmazottat együtt a regenerációs istállóba egy hétre.
+  Jutalom: 700 $.
+
+25. fejezet — Másik bank
+  Küldetés: Gyűjts 1 000 dollárt versenydíjakból.
+  Jutalom: 700 $.
+
+26. fejezet — Gerald
+  Küldetés: Indulj két különböző versenyszámban, vagy teljesíts három nevezést.
+  Jutalom: 750 $.
+
+27. fejezet — A kerítés
+  Küldetés: Szerezz 20 hírnévpontot versenyeken, vagy érd el a megyei szintet.
+  Jutalom: 750 $.
+
+28. fejezet — Megyei mezőny
+  Küldetés: Fejezz be egy megyei vagy rangosabb versenyt.
+  Jutalom: 800 $.
+
+29. fejezet — Az üres hely
+  Küldetés: Végezz összesen három képességedzést, akár több lóval.
+  Jutalom: 800 $.
+
+30. fejezet — Kettős nevezés
+  Küldetés: Egy héten két különböző lovad fejezzen be hivatalos versenyt.
+  Jutalom: 850 $.
+
+31. fejezet — Fél ló ára
+  Küldetés: Érj el dobogót megyei vagy magasabb szinten.
+  Jutalom: 850 $.
+
+32. fejezet — Az utolsó szó
+  Küldetés: Teljesíts két edzéshétnek megfelelő munkát Jackkel, bármelyik körkarámban.
+  Jutalom: 900 $.
+
+33. fejezet — A piros fiók
+  Küldetés: Szerezz két dobogós helyezést tetszőleges versenyeken.
+  Jutalom: 900 $.
+
+34. fejezet — Egy rossz vétel
+  Küldetés: Legyen 2 000 dollár tartalékod, vagy nyerj 1 500 dollárt versenyeken.
+  Jutalom: 950 $.
+
+35. fejezet — A vasárnapi órák
+  Küldetés: Teljesíts négy lovardai lóhetet vagy két hivatalos indulást Jackkel.
+  Jutalom: 950 $.
+
+36. fejezet — Amit apád látott
+  Küldetés: Egy héten eddzen egy alkalmazott, miközben Jack versenyez.
+  Jutalom: 1000 $.
+
+37. fejezet — A másolat
+  Küldetés: Nyisd meg a tulajdonosi házat.
+  Jutalom: 1000 $.
+
+38. fejezet — Két példány
+  Küldetés: Gyűjts 30 hírnévpontot, vagy rendelkezz állami indulási jogosultsággal.
+  Jutalom: 1050 $.
+
+39. fejezet — Az itató
+  Küldetés: Gyűjts három lóhétnyi szakági edzést.
+  Jutalom: 1050 $.
+
+40. fejezet — Earl emlékezete
+  Küldetés: Érj el két megyei vagy rangosabb dobogót.
+  Jutalom: 1100 $.
+
+41. fejezet — A másik végállomás
+  Küldetés: Fejezz be három hivatalos indulást legalább két különböző lóval.
+  Jutalom: 1100 $.
+
+42. fejezet — Két rajt között
+  Küldetés: Egy heti záráskor legyen legalább 80% az átlagos erőnlét.
+  Jutalom: 1150 $.
+
+43. fejezet — Az állami mezőny
+  Küldetés: Fejezz be egy legalább háromcsillagos versenyt.
+  Jutalom: 1150 $.
+
+44. fejezet — A hordozható műhely
+  Küldetés: Szerezz állami vagy magasabb szinten dobogós helyezést.
+  Jutalom: 1200 $.
+
+45. fejezet — A célegyenes
+  Küldetés: Nyerj egy legalább háromcsillagos hivatalos versenyt bármelyik lóval és lovassal.
+  Jutalom: 1200 $.
+
+46. fejezet — A kalap
+  Küldetés: Teljesíts egy edzéshetet bármelyik lóval.
+  Jutalom: 1250 $.
+
+47. fejezet — A postafiók
+  Küldetés: Nyisd meg a tulajdonosi házat.
+  Jutalom: 1250 $.
+
+48. fejezet — Pár száz dollár
+  Küldetés: Fejezz be egy hetet legalább egy pihenő lóval.
+  Jutalom: 1300 $.
+
+49. fejezet — A gyerekek
+  Küldetés: Teljesíts két lovardai lóhetet vagy két edzést.
+  Jutalom: 1300 $.
+
+50. fejezet — A régi nyereg
+  Küldetés: Fejezz be egy heti edzést Jackkel.
+  Jutalom: 1350 $.
+
+51. fejezet — Vasárnapi ebéd
+  Küldetés: Zárj egy hetet úgy, hogy egy alkalmazottad edz, Jack pedig nincs beosztva.
+  Jutalom: 1350 $.
+
+52. fejezet — Rockridge
+  Küldetés: Fejezz be egy hivatalos versenyt a Rockridge színeiben, bármilyen helyezéssel.
+  Jutalom: 1400 $.
+
+53. fejezet — Közös nevezés
+  Küldetés: Zárj egy hetet legalább egy ló edzésével.
+  Jutalom: 1400 $.
+
+Epilógus — Megérdemelt pihenés
+  Küldetés: A történet véget ért. A gazdaságot és a versenyzést szabadon folytathatod.
+  Jutalom: —.
+
+
+==============================================================================
+16. NAPTÁR, TERVEZETT VERSENYEK ÉS BAJNOKSÁGOK
+==============================================================================
+
+IDŐSZAKOS VERSENYEK
+-------------------
+- A játék legfeljebb 16 hétre előre tervez időszakos versenyeket.
+- Két tervezett időszakos verseny között 3–6 hét telik el.
+- Csak hivatalos időszakos szakág terveződik.
+- A szakág minimum hírnévszintjének teljesülnie kell a tervezéskor.
+- Presztízsszint: véletlen 1 és a hírnév alapján elérhető maximum
+  között, de legfeljebb III. állami szint, és nem magasabb annál,
+  mint amit a szakágban elért győzelmek megengednek (megyei
+  időszakos verseny csak helyi győzelemmel terveződik).
+- Esedékességkor az időszakos verseny az egyik heti versenyhelyet
+  foglalja el, nem pluszban érkezik.
+- Ha több tervezett verseny esne ugyanarra a hétre, a rangosabb fut le.
+
+BAJNOKSÁGOK
+-----------
+- Bajnokság minden negyedik hónap W4 hetére terveződhet.
+- Legalább 3. hírnévszint (80 pont) kell hozzá.
+- Presztízse a hírnévszinttel nő: állami, regionális vagy országos.
+- Szakága rendszeres hivatalos szakágak közül sorsolódik, de csak
+  olyan szakág jöhet, ahol a győzelmi feltétel teljesül; ha a
+  legmagasabb szintre nincs ilyen szakág, eggyel alacsonyabb szintű
+  bajnokság terveződik.
+- Díjalapja 1,5-szörös, nevezési díja 1,15-szörös.
+- A bajnokság is az egyik heti versenyhelyet foglalja el.
+
+NAPTÁR
+------
+- A naptár a következő 12 hetet mutatja.
+- Látszanak a tervezett időszakos versenyek, bajnokságok és várható
+  ellések.
+- Véletlenszerű események nem szerepelnek előre a naptárban.
+
+==============================================================================
+17. VÉLETLEN, KEREKÍTÉS, KORLÁTOK ÉS APRÓ SAJÁTOSSÁGOK
+==============================================================================
+
+VÉLETLENSZÁM-GENERÁTOR
+----------------------
+- A játék saját, menthető állapotú véletlenszám-generátort használ.
+- Ezért ugyanabból a mentésből ugyanazokkal a döntésekkel sok sorsolás
+  megismételhető, de eltérő döntések eltérő sorrendben fogyaszthatják
+  a véletlen számokat.
+- Új játéknál a kezdőmag véletlen.
+
+KEREKÍTÉS
+---------
+- Pénzösszegek általában egész dollárra kerekítődnek.
+- Piaci érték, ajánlatok és rendőrségi ajánlat 10 dollárra kerekítődik.
+- Képességek és szakági XP tizedes értéket is őrizhet a háttérben,
+  még ha a felület csak becslést vagy szintet mutat.
+- Versenypontszám a felületen egy tizedesjegyre kerekítve látszik,
+  a sorrend a pontosabb érték alapján dől el.
+
+KORLÁTOK
+--------
+- Maximum 20 ló, a főistálló férőhelyétől is függően.
+- Maximum 10 alkalmazott, a cowboybarakk férőhelyétől is függően.
+- Emberképesség maximuma 10.
+- Szakági XP maximuma 160.
+- Fáradtság 0–100.
+- Lóképesség nem lépheti túl a saját rejtett potenciálját edzéssel.
+
+APRÓ SAJÁTOSSÁGOK, AMELYEKET ÉRDEMES TUDNI
+-----------------------------------------
+- A versenyablak győzelmi százaléka becslés, nem pontos szimuláció.
+- Eseményszakágnál a ló fáradtsága még a sikerpontszám előtt nő.
+- Rivális lovak fáradtsága induláskor 4–26 pont, és verseny után nem
+  változik úgy, mint a játékos lovaié. Ezért a pontszámukban ez állandó
+  hátrányként szerepel.
+- Rivális lovasok és lovak nem fejlődnek a játékoshoz hasonlóan minden
+  verseny után; erejüket a generált profiljuk adja.
+- A játékos lovainak és embereinek szakági XP-je viszont fejlődik.
+- A heti versenyek szakága rendszeres szakágak közül sorsolódik.
+  Időszakos szakág tervezett versenyként érkezik.
+- Ha egy tervezett verseny presztízse nem szerepel az adott heti
+  helyek között, a legalacsonyabb heti helyet foglalhatja el.
+- Rangosabb heti helyre csak győzelmi feltételt teljesítő szakág
+  kerülhet; különben alacsonyabb szintű, még meg nem nyert szakágú
+  verseny tölti ki a helyet.
+- A pénzügyi előrejelzés szándékosan csak fix tételeket tartalmaz.
+- A történeti jutalom pénz, hírnevet önmagában nem ad.
+
+==============================================================================
+18. SZERKESZTHETŐ PARAMÉTERJEGYZÉK
+==============================================================================
+
+Itt írhatod át vagy jegyezheted fel, mit szeretnél másképp. A „Saját
+érték / megjegyzés” sor üresen hagyható. Ha visszaküldöd a fájlt, ebből
+egyértelműen látszik, melyik számot mire kell módosítani a kódban.
+
+1. Kezdő pénz
+   Jelenlegi érték: 14 000 $.
+   Kód helye: client/src/game.ts — CONFIG.startMoney.
+   Saját érték / megjegyzés: ________________________________________
+
+2. Kezdő hírnév
+   Jelenlegi érték: 12 pont.
+   Kód helye: client/src/game.ts — CONFIG.startReputation.
+   Saját érték / megjegyzés: ________________________________________
+
+3. Ló ellátása hetente
+   Jelenlegi érték: 38 $.
+   Kód helye: client/src/game.ts — CONFIG.horseUpkeepPerWeek.
+   Saját érték / megjegyzés: ________________________________________
+
+4. Normál idősebesség
+   Jelenlegi érték: 5,00 másodperc/hét.
+   Kód helye: client/src/game.ts — CONFIG.speedSecondsPerWeek.
+   Saját érték / megjegyzés: ________________________________________
+
+5. Véletlenszerű esemény heti esélye
+   Jelenlegi érték: 30%.
+   Kód helye: client/src/game.ts — CONFIG.randomEventChancePerWeek.
+   Saját érték / megjegyzés: ________________________________________
+
+6. Maximum nevezés egy versenyre
+   Jelenlegi érték: 3 páros.
+   Kód helye: client/src/game.ts — CONFIG.maxEntriesPerCompetition.
+   Saját érték / megjegyzés: ________________________________________
+
+7. Képességedzés alapfejlődése
+   Jelenlegi érték: 2,35.
+   Kód helye: client/src/game.ts — CONFIG.trainingBaseGain.
+   Saját érték / megjegyzés: ________________________________________
+
+8. Szakági XP alapmennyisége
+   Jelenlegi érték: 8 XP.
+   Kód helye: client/src/game.ts — CONFIG.disciplineXpBase.
+   Saját érték / megjegyzés: ________________________________________
+
+9. Jack kezdő lóismerete
+   Jelenlegi érték: 3/10.
+   Kód helye: client/src/game.ts — PROTAGONISTS.
+   Saját érték / megjegyzés: ________________________________________
+
+10. Megismerési egység pontértéke
+   Jelenlegi érték: 10,00 pont.
+   Kód helye: client/src/game.ts — CONFIG.potentialDiscovery.unit.
+   Saját érték / megjegyzés: ________________________________________
+
+11. Verseny megismerési pontja
+   Jelenlegi érték: 1 egység = 10,00 pont.
+   Kód helye: client/src/game.ts — CONFIG.potentialDiscovery.competition.
+   Saját érték / megjegyzés: ________________________________________
+
+12. Képességedzés megismerési pontja
+   Jelenlegi érték: 1,5 egység = 15,00 pont.
+   Kód helye: client/src/game.ts — CONFIG.potentialDiscovery.abilityTraining.
+   Saját érték / megjegyzés: ________________________________________
+
+13. Szakági edzés megismerési pontja
+   Jelenlegi érték: 0,5 egység = 5,00 pont.
+   Kód helye: client/src/game.ts — CONFIG.potentialDiscovery.disciplineTraining.
+   Saját érték / megjegyzés: ________________________________________
+
+14. Regeneráció megismerési pontja
+   Jelenlegi érték: 0,5 egység = 5,00 pont.
+   Kód helye: client/src/game.ts — CONFIG.potentialDiscovery.regeneration.
+   Saját érték / megjegyzés: ________________________________________
+
+15. Megismerési szorzó alapja
+   Jelenlegi érték: 0,60.
+   Kód helye: client/src/game.ts — CONFIG.potentialDiscovery.knowledgeBase.
+   Saját érték / megjegyzés: ________________________________________
+
+16. Megismerési szorzó lóismeretenként
+   Jelenlegi érték: 0,10.
+   Kód helye: client/src/game.ts — CONFIG.potentialDiscovery.knowledgePerLevel.
+   Saját érték / megjegyzés: ________________________________________
+
+17. Könnyű edzés fáradtsága
+   Jelenlegi érték: +10.
+   Kód helye: client/src/game.ts — CONFIG.trainingFatigue.
+   Saját érték / megjegyzés: ________________________________________
+
+18. Normál edzés fáradtsága
+   Jelenlegi érték: +15.
+   Kód helye: client/src/game.ts — CONFIG.trainingFatigue.
+   Saját érték / megjegyzés: ________________________________________
+
+19. Kemény edzés fáradtsága
+   Jelenlegi érték: +25.
+   Kód helye: client/src/game.ts — CONFIG.trainingFatigue.
+   Saját érték / megjegyzés: ________________________________________
+
+20. Normál pihenés
+   Jelenlegi érték: -30 fáradtság/hét.
+   Kód helye: client/src/game.ts — CONFIG.restFatigue.
+   Saját érték / megjegyzés: ________________________________________
+
+21. Regeneráció alapja
+   Jelenlegi érték: -42 fáradtság/hét.
+   Kód helye: client/src/game.ts — CONFIG.regenBaseFatigue.
+   Saját érték / megjegyzés: ________________________________________
+
+22. Automatikus pihenés küszöbe
+   Jelenlegi érték: 25% erőnlét.
+   Kód helye: client/src/game.ts — CONFIG.autoRest.
+   Saját érték / megjegyzés: ________________________________________
+
+23. Automatikus visszatérés küszöbe
+   Jelenlegi érték: 90% erőnlét.
+   Kód helye: client/src/game.ts — CONFIG.autoRest.
+   Saját érték / megjegyzés: ________________________________________
+
+24. Lovardai alapbevétel
+   Jelenlegi érték: 42 $.
+   Kód helye: client/src/game.ts — CONFIG.lovardaBaseIncome.
+   Saját érték / megjegyzés: ________________________________________
+
+25. Lovardai fáradtság
+   Jelenlegi érték: +6.
+   Kód helye: client/src/game.ts — CONFIG.lovardaFatigue.
+   Saját érték / megjegyzés: ________________________________________
+
+26. Fogantatás alapessélye
+   Jelenlegi érték: 50%.
+   Kód helye: client/src/game.ts — CONFIG.breedingBaseChance.
+   Saját érték / megjegyzés: ________________________________________
+
+27. Tenyésztési díj alapja
+   Jelenlegi érték: 600 $.
+   Kód helye: client/src/game.ts — CONFIG.breedingFee.
+   Saját érték / megjegyzés: ________________________________________
+
+28. Vemhesség hossza
+   Jelenlegi érték: 10 hét.
+   Kód helye: client/src/game.ts — CONFIG.pregnancyWeeks.
+   Saját érték / megjegyzés: ________________________________________
+
+29. Csikó felnevelése
+   Jelenlegi érték: 2 hét.
+   Kód helye: client/src/game.ts — CONFIG.raisingWeeks.
+   Saját érték / megjegyzés: ________________________________________
+
+30. Tenyésztési lehűlés
+   Jelenlegi érték: 6 hét.
+   Kód helye: client/src/game.ts — CONFIG.breedingCooldownWeeks.
+   Saját érték / megjegyzés: ________________________________________
+
+31. Azonnali lóeladás aránya
+   Jelenlegi érték: 50%.
+   Kód helye: client/src/game.ts — CONFIG.instantSellRate.
+   Saját érték / megjegyzés: ________________________________________
+
+32. Hirdetési ajánlat minimuma
+   Jelenlegi érték: 65%.
+   Kód helye: client/src/game.ts — CONFIG.offerRateMin.
+   Saját érték / megjegyzés: ________________________________________
+
+33. Hirdetési ajánlat maximuma
+   Jelenlegi érték: 85%.
+   Kód helye: client/src/game.ts — CONFIG.offerRateMax.
+   Saját érték / megjegyzés: ________________________________________
+
+34. Álláshirdetés ára
+   Jelenlegi érték: 120 $.
+   Kód helye: client/src/game.ts — CONFIG.jobAdCost.
+   Saját érték / megjegyzés: ________________________________________
+
+35. Jelentkező heti esélye
+   Jelenlegi érték: 55%.
+   Kód helye: client/src/game.ts — CONFIG.jobApplicantChancePerWeek.
+   Saját érték / megjegyzés: ________________________________________
+
+36. XP alapküszöb
+   Jelenlegi érték: 70 XP.
+   Kód helye: client/src/game.ts — CONFIG.xpBase.
+   Saját érték / megjegyzés: ________________________________________
+
+37. XP küszöbnövekedés
+   Jelenlegi érték: 1,32× szintenként.
+   Kód helye: client/src/game.ts — CONFIG.xpGrowth.
+   Saját érték / megjegyzés: ________________________________________
+
+38. 2. hírnévszint küszöbe (Helyben ismert farm)
+   Jelenlegi érték: 25 pont.
+   Kód helye: client/src/game.ts — REPUTATION_LEVELS.
+   Saját érték / megjegyzés: ________________________________________
+
+39. 3. hírnévszint küszöbe (Elismert farm)
+   Jelenlegi érték: 80 pont.
+   Kód helye: client/src/game.ts — REPUTATION_LEVELS.
+   Saját érték / megjegyzés: ________________________________________
+
+40. 4. hírnévszint küszöbe (Országosan ismert farm)
+   Jelenlegi érték: 150 pont.
+   Kód helye: client/src/game.ts — REPUTATION_LEVELS.
+   Saját érték / megjegyzés: ________________________________________
+
+41. 5. hírnévszint küszöbe (Legendás farm)
+   Jelenlegi érték: 400 pont.
+   Kód helye: client/src/game.ts — REPUTATION_LEVELS.
+   Saját érték / megjegyzés: ________________________________________
+
+42. Győzelmi feltétel rangosabb szinthez
+   Jelenlegi érték: 1 győzelem az eggyel alacsonyabb szinten, minden szakágban külön.
+   Kód helye: client/src/game.ts — competitionWinRequirementMet.
+   Saját érték / megjegyzés: ________________________________________
+
+43. Hírnév 1. helyért, presztízs szorzó nélkül
+   Jelenlegi érték: 4 pont.
+   Kód helye: client/src/game.ts — REPUTATION_GAIN_BY_PLACE.
+   Saját érték / megjegyzés: ________________________________________
+
+44. Hírnév 2. helyért, presztízs szorzó nélkül
+   Jelenlegi érték: 3 pont.
+   Kód helye: client/src/game.ts — REPUTATION_GAIN_BY_PLACE.
+   Saját érték / megjegyzés: ________________________________________
+
+45. Hírnév 3. helyért, presztízs szorzó nélkül
+   Jelenlegi érték: 2 pont.
+   Kód helye: client/src/game.ts — REPUTATION_GAIN_BY_PLACE.
+   Saját érték / megjegyzés: ________________________________________
+
+46. Hírnév 4. helyért, presztízs szorzó nélkül
+   Jelenlegi érték: 1 pont.
+   Kód helye: client/src/game.ts — REPUTATION_GAIN_BY_PLACE.
+   Saját érték / megjegyzés: ________________________________________
+
+47. Helyi verseny nevezési díja
+   Jelenlegi érték: 90 $.
+   Kód helye: client/src/game.ts — TIER_DATA.
+   Saját érték / megjegyzés: ________________________________________
+
+48. Helyi verseny alap díjalapja
+   Jelenlegi érték: 1500 $.
+   Kód helye: client/src/game.ts — TIER_DATA.
+   Saját érték / megjegyzés: ________________________________________
+
+49. Helyi verseny ellenfél-erőssége
+   Jelenlegi érték: 40.
+   Kód helye: client/src/game.ts — TIER_DATA.
+   Saját érték / megjegyzés: ________________________________________
+
+50. Megyei verseny nevezési díja
+   Jelenlegi érték: 220 $.
+   Kód helye: client/src/game.ts — TIER_DATA.
+   Saját érték / megjegyzés: ________________________________________
+
+51. Megyei verseny alap díjalapja
+   Jelenlegi érték: 3600 $.
+   Kód helye: client/src/game.ts — TIER_DATA.
+   Saját érték / megjegyzés: ________________________________________
+
+52. Megyei verseny ellenfél-erőssége
+   Jelenlegi érték: 50.
+   Kód helye: client/src/game.ts — TIER_DATA.
+   Saját érték / megjegyzés: ________________________________________
+
+53. Állami verseny nevezési díja
+   Jelenlegi érték: 380 $.
+   Kód helye: client/src/game.ts — TIER_DATA.
+   Saját érték / megjegyzés: ________________________________________
+
+54. Állami verseny alap díjalapja
+   Jelenlegi érték: 6500 $.
+   Kód helye: client/src/game.ts — TIER_DATA.
+   Saját érték / megjegyzés: ________________________________________
+
+55. Állami verseny ellenfél-erőssége
+   Jelenlegi érték: 57.
+   Kód helye: client/src/game.ts — TIER_DATA.
+   Saját érték / megjegyzés: ________________________________________
+
+56. Regionális bajnokság nevezési díja
+   Jelenlegi érték: 650 $.
+   Kód helye: client/src/game.ts — TIER_DATA.
+   Saját érték / megjegyzés: ________________________________________
+
+57. Regionális bajnokság alap díjalapja
+   Jelenlegi érték: 12 000 $.
+   Kód helye: client/src/game.ts — TIER_DATA.
+   Saját érték / megjegyzés: ________________________________________
+
+58. Regionális bajnokság ellenfél-erőssége
+   Jelenlegi érték: 64.
+   Kód helye: client/src/game.ts — TIER_DATA.
+   Saját érték / megjegyzés: ________________________________________
+
+59. Országos bajnokság nevezési díja
+   Jelenlegi érték: 1000 $.
+   Kód helye: client/src/game.ts — TIER_DATA.
+   Saját érték / megjegyzés: ________________________________________
+
+60. Országos bajnokság alap díjalapja
+   Jelenlegi érték: 22 000 $.
+   Kód helye: client/src/game.ts — TIER_DATA.
+   Saját érték / megjegyzés: ________________________________________
+
+61. Országos bajnokság ellenfél-erőssége
+   Jelenlegi érték: 71.
+   Kód helye: client/src/game.ts — TIER_DATA.
+   Saját érték / megjegyzés: ________________________________________
+
+62. Díjalap 1. helyért
+   Jelenlegi érték: 38%.
+   Kód helye: client/src/game.ts — PRIZE_SHARES.
+   Saját érték / megjegyzés: ________________________________________
+
+63. Díjalap 2. helyért
+   Jelenlegi érték: 22%.
+   Kód helye: client/src/game.ts — PRIZE_SHARES.
+   Saját érték / megjegyzés: ________________________________________
+
+64. Díjalap 3. helyért
+   Jelenlegi érték: 14%.
+   Kód helye: client/src/game.ts — PRIZE_SHARES.
+   Saját érték / megjegyzés: ________________________________________
+
+65. Díjalap 4. helyért
+   Jelenlegi érték: 11%.
+   Kód helye: client/src/game.ts — PRIZE_SHARES.
+   Saját érték / megjegyzés: ________________________________________
+
+66. Díjalap 5. helyért
+   Jelenlegi érték: 8%.
+   Kód helye: client/src/game.ts — PRIZE_SHARES.
+   Saját érték / megjegyzés: ________________________________________
+
+67. Díjalap 6. helyért
+   Jelenlegi érték: 7%.
+   Kód helye: client/src/game.ts — PRIZE_SHARES.
+   Saját érték / megjegyzés: ________________________________________
+
+68. Főistálló alapára
+   Jelenlegi érték: 2600 $.
+   Kód helye: client/src/game.ts — BUILDINGS.stable.baseCost.
+   Saját érték / megjegyzés: ________________________________________
+
+69. Főistálló maximum szintje
+   Jelenlegi érték: 6.
+   Kód helye: client/src/game.ts — BUILDINGS.stable.maxLevel.
+   Saját érték / megjegyzés: ________________________________________
+
+70. Cowboybarakk alapára
+   Jelenlegi érték: 2000 $.
+   Kód helye: client/src/game.ts — BUILDINGS.bunkhouse.baseCost.
+   Saját érték / megjegyzés: ________________________________________
+
+71. Cowboybarakk maximum szintje
+   Jelenlegi érték: 6.
+   Kód helye: client/src/game.ts — BUILDINGS.bunkhouse.maxLevel.
+   Saját érték / megjegyzés: ________________________________________
+
+72. Nagy körkarám alapára
+   Jelenlegi érték: 1800 $.
+   Kód helye: client/src/game.ts — BUILDINGS.bigpen.baseCost.
+   Saját érték / megjegyzés: ________________________________________
+
+73. Nagy körkarám maximum szintje
+   Jelenlegi érték: 5.
+   Kód helye: client/src/game.ts — BUILDINGS.bigpen.maxLevel.
+   Saját érték / megjegyzés: ________________________________________
+
+74. Kis körkarám I. alapára
+   Jelenlegi érték: 3200 $.
+   Kód helye: client/src/game.ts — BUILDINGS.smallpen1.baseCost.
+   Saját érték / megjegyzés: ________________________________________
+
+75. Kis körkarám I. maximum szintje
+   Jelenlegi érték: 3.
+   Kód helye: client/src/game.ts — BUILDINGS.smallpen1.maxLevel.
+   Saját érték / megjegyzés: ________________________________________
+
+76. Kis körkarám II. alapára
+   Jelenlegi érték: 4200 $.
+   Kód helye: client/src/game.ts — BUILDINGS.smallpen2.baseCost.
+   Saját érték / megjegyzés: ________________________________________
+
+77. Kis körkarám II. maximum szintje
+   Jelenlegi érték: 3.
+   Kód helye: client/src/game.ts — BUILDINGS.smallpen2.maxLevel.
+   Saját érték / megjegyzés: ________________________________________
+
+78. Regenerációs istálló alapára
+   Jelenlegi érték: 2600 $.
+   Kód helye: client/src/game.ts — BUILDINGS.regen.baseCost.
+   Saját érték / megjegyzés: ________________________________________
+
+79. Regenerációs istálló maximum szintje
+   Jelenlegi érték: 5.
+   Kód helye: client/src/game.ts — BUILDINGS.regen.maxLevel.
+   Saját érték / megjegyzés: ________________________________________
+
+80. Tenyészistálló alapára
+   Jelenlegi érték: 3200 $.
+   Kód helye: client/src/game.ts — BUILDINGS.breeding.baseCost.
+   Saját érték / megjegyzés: ________________________________________
+
+81. Tenyészistálló maximum szintje
+   Jelenlegi érték: 3.
+   Kód helye: client/src/game.ts — BUILDINGS.breeding.maxLevel.
+   Saját érték / megjegyzés: ________________________________________
+
+82. Lovarda alapára
+   Jelenlegi érték: 3000 $.
+   Kód helye: client/src/game.ts — BUILDINGS.lovarda.baseCost.
+   Saját érték / megjegyzés: ________________________________________
+
+83. Lovarda maximum szintje
+   Jelenlegi érték: 3.
+   Kód helye: client/src/game.ts — BUILDINGS.lovarda.maxLevel.
+   Saját érték / megjegyzés: ________________________________________
+
+84. Tulajdonosi ház alapára
+   Jelenlegi érték: 1600 $.
+   Kód helye: client/src/game.ts — BUILDINGS.house.baseCost.
+   Saját érték / megjegyzés: ________________________________________
+
+85. Tulajdonosi ház maximum szintje
+   Jelenlegi érték: 5.
+   Kód helye: client/src/game.ts — BUILDINGS.house.maxLevel.
+   Saját érték / megjegyzés: ________________________________________
+
+86. Galopp fáradtsága
+   Jelenlegi érték: +30.
+   Kód helye: client/src/game.ts — DISCIPLINES, „galopp” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+87. Quarter fáradtsága
+   Jelenlegi érték: +22.
+   Kód helye: client/src/game.ts — DISCIPLINES, „sprint” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+88. Hordókerülés fáradtsága
+   Jelenlegi érték: +24.
+   Kód helye: client/src/game.ts — DISCIPLINES, „barrel” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+89. Pole bending fáradtsága
+   Jelenlegi érték: +24.
+   Kód helye: client/src/game.ts — DISCIPLINES, „pole” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+90. Díjugratás fáradtsága
+   Jelenlegi érték: +28.
+   Kód helye: client/src/game.ts — DISCIPLINES, „jumping” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+91. Reining fáradtsága
+   Jelenlegi érték: +22.
+   Kód helye: client/src/game.ts — DISCIPLINES, „reining” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+92. Ügető fáradtsága
+   Jelenlegi érték: +30.
+   Kód helye: client/src/game.ts — DISCIPLINES, „trot” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+93. Akadályverseny fáradtsága
+   Jelenlegi érték: +42.
+   Kód helye: client/src/game.ts — DISCIPLINES, „steeple” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+94. Quarter Horse fáradtsága
+   Jelenlegi érték: +24.
+   Kód helye: client/src/game.ts — DISCIPLINES, „quarterhorse” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+95. Díjlovaglás fáradtsága
+   Jelenlegi érték: +20.
+   Kód helye: client/src/game.ts — DISCIPLINES, „dressage” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+96. Lovastusa fáradtsága
+   Jelenlegi érték: +45.
+   Kód helye: client/src/game.ts — DISCIPLINES, „eventing” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+97. Távlovaglás fáradtsága
+   Jelenlegi érték: +62.
+   Kód helye: client/src/game.ts — DISCIPLINES, „endurance” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+98. Fogathajtás fáradtsága
+   Jelenlegi érték: +30.
+   Kód helye: client/src/game.ts — DISCIPLINES, „driving” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+99. Cutting fáradtsága
+   Jelenlegi érték: +28.
+   Kód helye: client/src/game.ts — DISCIPLINES, „cutting” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+100. Working cow horse fáradtsága
+   Jelenlegi érték: +32.
+   Kód helye: client/src/game.ts — DISCIPLINES, „cowhorse” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+101. Lasszózás fáradtsága
+   Jelenlegi érték: +26.
+   Kód helye: client/src/game.ts — DISCIPLINES, „lasso” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+102. Team roping fáradtsága
+   Jelenlegi érték: +26.
+   Kód helye: client/src/game.ts — DISCIPLINES, „teamroping” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+103. Trail fáradtsága
+   Jelenlegi érték: +20.
+   Kód helye: client/src/game.ts — DISCIPLINES, „trail” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+104. Ranch versatility fáradtsága
+   Jelenlegi érték: +34.
+   Kód helye: client/src/game.ts — DISCIPLINES, „versatility” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+105. Lovasíjászat fáradtsága
+   Jelenlegi érték: +28.
+   Kód helye: client/src/game.ts — DISCIPLINES, „archery” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+106. Lovasíjászat siker küszöbe
+   Jelenlegi érték: 42 pont.
+   Kód helye: client/src/game.ts — DISCIPLINES, „archery” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+107. Lovasíjászat alapdíja
+   Jelenlegi érték: 650 $.
+   Kód helye: client/src/game.ts — DISCIPLINES, „archery” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+108. Lovastorna fáradtsága
+   Jelenlegi érték: +30.
+   Kód helye: client/src/game.ts — DISCIPLINES, „vaulting” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+109. Lovastorna siker küszöbe
+   Jelenlegi érték: 40 pont.
+   Kód helye: client/src/game.ts — DISCIPLINES, „vaulting” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+110. Lovastorna alapdíja
+   Jelenlegi érték: 550 $.
+   Kód helye: client/src/game.ts — DISCIPLINES, „vaulting” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+111. Trükklovaglás fáradtsága
+   Jelenlegi érték: +30.
+   Kód helye: client/src/game.ts — DISCIPLINES, „trick” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+112. Trükklovaglás siker küszöbe
+   Jelenlegi érték: 42 pont.
+   Kód helye: client/src/game.ts — DISCIPLINES, „trick” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+113. Trükklovaglás alapdíja
+   Jelenlegi érték: 700 $.
+   Kód helye: client/src/game.ts — DISCIPLINES, „trick” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+114. Pólótorna fáradtsága
+   Jelenlegi érték: +38.
+   Kód helye: client/src/game.ts — DISCIPLINES, „polo” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+115. Pólótorna siker küszöbe
+   Jelenlegi érték: 48 pont.
+   Kód helye: client/src/game.ts — DISCIPLINES, „polo” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+116. Pólótorna alapdíja
+   Jelenlegi érték: 1100 $.
+   Kód helye: client/src/game.ts — DISCIPLINES, „polo” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+117. Súlyhúzó verseny fáradtsága
+   Jelenlegi érték: +36.
+   Kód helye: client/src/game.ts — DISCIPLINES, „pulling” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+118. Súlyhúzó verseny siker küszöbe
+   Jelenlegi érték: 44 pont.
+   Kód helye: client/src/game.ts — DISCIPLINES, „pulling” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+119. Súlyhúzó verseny alapdíja
+   Jelenlegi érték: 800 $.
+   Kód helye: client/src/game.ts — DISCIPLINES, „pulling” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+120. Vándorcirkusz fáradtsága
+   Jelenlegi érték: +18.
+   Kód helye: client/src/game.ts — DISCIPLINES, „circus” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+121. Vándorcirkusz alapdíja
+   Jelenlegi érték: 450 $.
+   Kód helye: client/src/game.ts — DISCIPLINES, „circus” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+122. Westernfilm-forgatás fáradtsága
+   Jelenlegi érték: +16.
+   Kód helye: client/src/game.ts — DISCIPLINES, „film” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+123. Westernfilm-forgatás alapdíja
+   Jelenlegi érték: 950 $.
+   Kód helye: client/src/game.ts — DISCIPLINES, „film” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+124. Wild West Show fáradtsága
+   Jelenlegi érték: +20.
+   Kód helye: client/src/game.ts — DISCIPLINES, „wildwest” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+125. Wild West Show alapdíja
+   Jelenlegi érték: 750 $.
+   Kód helye: client/src/game.ts — DISCIPLINES, „wildwest” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+126. Városi felvonulás fáradtsága
+   Jelenlegi érték: +12.
+   Kód helye: client/src/game.ts — DISCIPLINES, „parade” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+127. Városi felvonulás alapdíja
+   Jelenlegi érték: 250 $.
+   Kód helye: client/src/game.ts — DISCIPLINES, „parade” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+128. Marhaterelés fáradtsága
+   Jelenlegi érték: +30.
+   Kód helye: client/src/game.ts — DISCIPLINES, „cattledrive” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+129. Marhaterelés alapdíja
+   Jelenlegi érték: 780 $.
+   Kód helye: client/src/game.ts — DISCIPLINES, „cattledrive” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+130. Rendőrségi alkalmassági vizsga fáradtsága
+   Jelenlegi érték: +24.
+   Kód helye: client/src/game.ts — DISCIPLINES, „police” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+131. Rendőrségi alkalmassági vizsga siker küszöbe
+   Jelenlegi érték: 46 pont.
+   Kód helye: client/src/game.ts — DISCIPLINES, „police” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+132. Rendőrségi alkalmassági vizsga alapdíja
+   Jelenlegi érték: 0 $.
+   Kód helye: client/src/game.ts — DISCIPLINES, „police” szakág.
+   Saját érték / megjegyzés: ________________________________________
+
+==============================================================================
+VÉGE
+==============================================================================
+
+Ha módosítást kérsz, elég a paraméterjegyzékben átírni a kívánt értéket,
+vagy a szövegben megjegyzést hagyni. A játék kódjában a megadott helyen
+kell átvezetni a változást, utána a letölthető szabályfájl új értéket fog
+mutatni.

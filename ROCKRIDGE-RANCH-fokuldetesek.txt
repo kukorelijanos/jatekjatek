@@ -1,0 +1,1176 @@
+ROCKRIDGE RANCH — FŐKÜLDETÉSEK ÉS PÁRBESZÉDEK
+==============================================
+A prológus Q00. A fejezetszám a küldetés száma. A jelenet megelőzi a feladatot.
+A címek szerkesztői címek. A válasz felirata Jack választott sorával azonos, csak egyszer hangozzon el.
+
+======================================================================
+Prológus — Az ügyvédi iroda
+======================================================================
+Küldetés: Érkezz meg a Rockridge Ranchra.
+Jutalom: —
+
+----------------------------------------------------------------------
+Jelenet: Az ügyvédi iroda
+Szereplők: Jack Mercer, Thomas Bennett
+
+Thomas Bennett: Mercer úr? Thomas Bennett vagyok. Sajnálom, hogy a műhelyben kellett keresnem.
+Jack Mercer: A főnök csak annyit mondott, hogy Walt bácsival történt valami.
+Thomas Bennett: A gép, amin utazott, a tengerbe zuhant. Megtalálták a roncs egy részét. A nagybátyját nem.
+Jack Mercer: És még keresik?
+Thomas Bennett: A parti őrség ma reggel leállította a keresést.
+Válaszlehetőségek:
+  1. Apa tudja már?
+     Jack Mercer: Apa tudja már?
+     Thomas Bennett: Igen. Henry megkért, hogy önt személyesen értesítsem.
+  2. Biztos, hogy felszállt arra a gépre?
+     Jack Mercer: Biztos, hogy felszállt arra a gépre?
+     Thomas Bennett: A pilótát kimentették. Ő látta utoljára Waltert.
+
+Jack Mercer: Utoljára karácsonykor hívott. Azt mondtam, visszahívom.
+Thomas Bennett: Ráérünk a többit később is.
+Jack Mercer: Mondja csak.
+Thomas Bennett: Walter önt nevezte meg egyetlen örökösének. Amíg nem tudjuk, mi történt vele, a vagyonkezelői megbízása alapján ön vezetheti a ranchot.
+Jack Mercer: Én autószerelő vagyok.
+Thomas Bennett: Akkor legalább a traktorral nem lesz gondja.
+Jack Mercer: Ki eteti a lovakat?
+Thomas Bennett: Earl Dawson. Azt mondta, egy lóval még elbír, de örülne, ha sietne.
+
+======================================================================
+1. fejezet — Hazatérés
+======================================================================
+Küldetés: Nyisd meg Rusty adatlapját a főistállóban.
+Jutalom: 100 $
+
+----------------------------------------------------------------------
+Jelenet: Hazatérés
+Szereplők: Jack Mercer, Earl Dawson
+
+Earl Dawson: Hát a mindenit. Utoljára akkor láttalak, amikor még sámliról kellett felmásznod egy pónira.
+Jack Mercer: Reméltem, hogy legalább valaki örülni fog nekem.
+Earl Dawson: A ló biztosan. Én takarítok utána, nekem már kevésbé őszinte a mosolyom.
+Jack Mercer: Mi történt ezzel a hellyel?
+Earl Dawson: Ezt, fiam, én is szerettem volna megkérdezni a nagybátyádtól.
+Jack Mercer: És ő volna az egész ménes?
+Earl Dawson: Rusty. A zsebedet nézi.
+Válaszlehetőségek:
+  1. Van nálam egy alma.
+     Jack Mercer: Van nálam egy alma.
+     Earl Dawson: Darabold fel neki. A másik felét úgyis megtalálja.
+  2. Barátságos?
+     Jack Mercer: Barátságos?
+     Earl Dawson: Ha meg akar harapni, előtte általában szól.
+     Jack Mercer: Hogyan?
+     Earl Dawson: Kinyitja a száját.
+
+
+======================================================================
+2. fejezet — A sámli
+======================================================================
+Küldetés: Edzd Rustyt egy hétig a nagy körkarámban.
+Jutalom: 150 $
+
+----------------------------------------------------------------------
+Jelenet: A sámli
+Szereplők: Jack Mercer, Earl Dawson
+
+Jack Mercer: Ezt a nyerget még én olajoztam be utoljára?
+Earl Dawson: A szaga alapján könnyen lehet. Mikor ültél utoljára lovon?
+Jack Mercer: Még megvolt a bajuszod.
+Earl Dawson: Akkor először maradjatok a karámban.
+Jack Mercer: Rusty miatt?
+Earl Dawson: Miattad.
+
+======================================================================
+3. fejezet — Az egyik irány
+======================================================================
+Küldetés: Végezz egy hét képességedzést bármelyik lóval.
+Jutalom: 150 $
+
+----------------------------------------------------------------------
+Jelenet: Az egyik irány
+Szereplők: Jack Mercer, Earl Dawson
+
+Earl Dawson: Érezted, hogy bal kézen hogy rádől a körre?
+Jack Mercer: Azt hittem, én ülök ferdén.
+Earl Dawson: Te is.
+Válaszlehetőségek:
+  1. Ezt most hogy válasszam szét?
+     Jack Mercer: Ezt most hogy válasszam szét?
+     Earl Dawson: Figyeld meg szabadon, nyereg nélkül. Akkor kiderül, mennyi a te érdemed.
+  2. Azt azért mondhattad volna odabent.
+     Jack Mercer: Azt azért mondhattad volna odabent.
+     Earl Dawson: Mondtam. Kétszer is elmentél mellettem.
+
+
+======================================================================
+4. fejezet — A műhelyből keresnek
+======================================================================
+Küldetés: Végezz egy hét szakági edzést egy választott versenyszámra.
+Jutalom: 200 $
+
+----------------------------------------------------------------------
+Jelenet: A műhelyből keresnek
+Szereplők: Jack Mercer, Mike
+
+Mike: Jack, itt Mike. Hol a hosszú dugókulcsod?
+Jack Mercer: A piros fiókban, a rongy alatt.
+Mike: Megvan. Te hogy vagy?
+Jack Mercer: Reggel majdnem felhívtam az öreget, hogy megkérdezzem, melyik számban indítaná a lovát.
+Mike: Aztán?
+Jack Mercer: Aztán ültem egy darabig a telefonnal a kezemben.
+Mike: Próbáld ki, amelyiket te szeretted. Melyik volt az?
+Jack Mercer: Attól függött, melyikben nem indult a szomszéd kislány.
+
+======================================================================
+5. fejezet — A nevezési díj
+======================================================================
+Küldetés: Indulj el egy hivatalos versenyen.
+Jutalom: 200 $
+
+----------------------------------------------------------------------
+Jelenet: A nevezési díj
+Szereplők: Jack Mercer, Earl Dawson
+
+Jack Mercer: Mi van, ha utolsók leszünk?
+Earl Dawson: Walt első versenyén a lova a tribünhöz ment a cél helyett.
+Jack Mercer: Miért?
+Earl Dawson: Ott ült a gazdája egy zacskó almával.
+Válaszlehetőségek:
+  1. És Walt mit szólt hozzá?
+     Jack Mercer: És Walt mit szólt hozzá?
+     Earl Dawson: Vett egy zacskóval ő is.
+  2. Ezt most találtad ki.
+     Jack Mercer: Ezt most találtad ki.
+     Earl Dawson: Kérdezd meg a gazdáját. Itt áll előtted.
+
+
+======================================================================
+6. fejezet — A fiókigazgató
+======================================================================
+Küldetés: Legyen legalább 500 dollár a kasszában.
+Jutalom: 250 $
+
+----------------------------------------------------------------------
+Jelenet: A fiókigazgató
+Szereplők: Jack Mercer, Victor Caldwell
+
+Victor Caldwell: Jack Mercer? Victor Caldwell vagyok, én vezetem a Frontier itteni bankfiókját. Earl szerint magát érdekli egy használt lószállító.
+Jack Mercer: Attól függ, mennyit kér érte.
+Victor Caldwell: Már elkelt. De ha megmondja, mennyit szánt rá, körbekérdezek.
+Jack Mercer: Úgy ötszázat félre tudnék tenni.
+Victor Caldwell: Akkor azt hagyja is a bankban. Az enyém az év nagy részében a fészerben áll. Ha kell, elkérheti.
+Jack Mercer: Mennyivel tartozom érte?
+Victor Caldwell: Ha rájön, mi zörög a bal keréknél, kvittek vagyunk.
+
+======================================================================
+7. fejezet — A másik oldal
+======================================================================
+Küldetés: Zárj egy hetet magasabb egyenleggel, mint amennyivel kezdted.
+Jutalom: 250 $
+
+----------------------------------------------------------------------
+Jelenet: A másik oldal
+Szereplők: Jack Mercer, Victor Caldwell
+
+Jack Mercer: Megtaláltam a zörgést. Valaki egy villáskulcsot hagyott a dísztárcsa mögött.
+Victor Caldwell: Akkor már azt is tudom, melyik fiam cserélt kereket.
+Jack Mercer: Maga is tart lovakat?
+Victor Caldwell: Tartottam. Minden vasárnap beírtam a füzetembe, mennyit nyertem.
+Válaszlehetőségek:
+  1. Megérte?
+     Jack Mercer: Megérte?
+     Victor Caldwell: Egészen addig úgy tűnt, amíg a feleségem a másik oldalra be nem írta a kiadásokat.
+  2. Walternek is volt ilyen füzete.
+     Jack Mercer: Walternek is volt ilyen füzete.
+     Victor Caldwell: Tudom. A kiadásoknak nála is rengeteg üres hely maradt.
+
+
+======================================================================
+8. fejezet — A szomszéd kislány
+======================================================================
+Küldetés: Szerezz egy dobogós helyezést hivatalos versenyen.
+Jutalom: 300 $
+
+----------------------------------------------------------------------
+Jelenet: A szomszéd kislány
+Szereplők: Jack Mercer, Evelyn Blackwood
+
+Evelyn Blackwood: Mercer úr. Azt hiszem, ez a maga kesztyűje.
+Jack Mercer: Köszönöm. Ismerjük egymást?
+Evelyn Blackwood: Egyszer belelökött az itatóba.
+Jack Mercer: Evie?
+Evelyn Blackwood: Mostanában inkább Evelyn.
+Válaszlehetőségek:
+  1. Azt hittem, elfelejtetted.
+     Jack Mercer: Azt hittem, elfelejtetted.
+     Evelyn Blackwood: A Blackwood családban elég jó a memóriánk.
+  2. Te húztál be magaddal!
+     Jack Mercer: Te húztál be magaddal!
+     Evelyn Blackwood: És maga még most is olyan sértetten mondja, mintha én kezdtem volna.
+
+Jack Mercer: Hogy van az édesapád?
+Evelyn Blackwood: Apa négy éve meghalt.
+Jack Mercer: Evelyn, sajnálom. Nem tudtam.
+Evelyn Blackwood: Gondoltam. A kesztyű másik felét a bíróknál keresse.
+
+======================================================================
+9. fejezet — A szabad boksz
+======================================================================
+Küldetés: Legyen legalább két saját lovad. Eladó lovakat az újságban találsz.
+Jutalom: 300 $
+
+----------------------------------------------------------------------
+Jelenet: A szabad boksz
+Szereplők: Jack Mercer, Victor Caldwell
+
+Victor Caldwell: Hány indulást hagyna ki, ha egy lovának pihenőt kellene adni?
+Jack Mercer: Még egyet is nehezen engednék meg magamnak.
+Victor Caldwell: Nézze meg a vasárnapi hirdetéseket. A tenyésztők olyankor viszik le az árakat, amikor tele az istálló.
+Jack Mercer: És ha az enyém is megtelik?
+Victor Caldwell: Akkor maga adja fel a hirdetést.
+
+======================================================================
+10. fejezet — A régi priccsek
+======================================================================
+Küldetés: Legyen legalább első szintű cowboybarakkod.
+Jutalom: 350 $
+
+----------------------------------------------------------------------
+Jelenet: A régi priccsek
+Szereplők: Jack Mercer, Earl Dawson
+
+Jack Mercer: Earl, hol aludtatok annak idején?
+Earl Dawson: A barakkban. Az ablak melletti ágy az enyém volt. Miért?
+Jack Mercer: Ha idehívok valakit dolgozni, nem járhat ki mindennap a városból.
+Earl Dawson: Akkor a tetővel kezdd. Esőben az ablak melletti ágy volt a legrosszabb.
+Jack Mercer: Miért azt választottad?
+Earl Dawson: Én érkeztem utoljára.
+
+======================================================================
+11. fejezet — Még két kéz
+======================================================================
+Küldetés: Vegyél fel egy alkalmazottat az újságból.
+Jutalom: 350 $
+
+----------------------------------------------------------------------
+Jelenet: Még két kéz
+Szereplők: Jack Mercer, Earl Dawson
+
+Earl Dawson: Ha te elmész versenyre, ki dolgozik addig az itthon maradt lovakkal?
+Jack Mercer: Attól tartok, aznap szabadnapjuk van.
+Earl Dawson: Ideje volna kerítened valakit.
+Válaszlehetőségek:
+  1. Te mennyit kérnél?
+     Jack Mercer: Te mennyit kérnél?
+     Earl Dawson: Heti ötezret, háromnapos munkahéttel. Dél előtt ne keress.
+     Jack Mercer: Ennyit én sem keresek.
+     Earl Dawson: Akkor lapozz az álláshirdetésekhez. Én már csak tanácsot adok, azt ingyen.
+  2. Hol találok valakit, akire rá merem bízni őket?
+     Jack Mercer: Hol találok valakit, akire rá merem bízni őket?
+     Earl Dawson: Nézz körül az újságban. Aki azt írja, bármilyen lóval elboldogul, attól kérj egy nevet is, aki ezt látta.
+  3. Jó, nézek valakit.
+     Jack Mercer: Jó, nézek valakit.
+     Earl Dawson: Minél előbb, annál jobb. A jó lovasok hamar elkelnek.
+
+
+======================================================================
+12. fejezet — Két nyereg
+======================================================================
+Küldetés: Egy héten két különböző ló eddzen, akár egy körkarámban.
+Jutalom: 400 $
+
+----------------------------------------------------------------------
+Jelenet: Két nyereg
+Szereplők: Jack Mercer, Mike
+
+Mike: A főnököd azt kérdezi, mikor tudnál beugrani.
+Jack Mercer: Mike, most én is beosztást írok.
+Mike: Te?
+Jack Mercer: Mi van abban?
+Mike: Semmi. Csak szólj annak a szegény embernek, hogy a fizetését pénteken kérje, mielőtt elfelejted.
+
+======================================================================
+13. fejezet — Az első vendég
+======================================================================
+Küldetés: Legyen működő lovardád, és ossz be oda egy lovat egy hétre.
+Jutalom: 400 $
+
+----------------------------------------------------------------------
+Jelenet: Az első vendég
+Szereplők: Jack Mercer, Victor Caldwell
+
+Victor Caldwell: A lányom lovagolni tanulna. Kit ajánlana?
+Jack Mercer: Earl biztos tud valakit.
+Victor Caldwell: Én arra gondoltam, hogy magukat.
+Válaszlehetőségek:
+  1. Még sosem tanítottam gyereket.
+     Jack Mercer: Még sosem tanítottam gyereket.
+     Victor Caldwell: Akkor előnyt élvez. Ő még sosem ült lovon.
+  2. Fél a lovaktól?
+     Jack Mercer: Fél a lovaktól?
+     Victor Caldwell: Egyelőre csak én.
+
+Victor Caldwell: A szülők akkor is fizetnek az óráért, ha vasárnap elviszi a szél a versenysátrat.
+
+======================================================================
+14. fejezet — A csikó helye
+======================================================================
+Küldetés: Teljesíts két lóhetet a lovardában, vagy szerezz egy hivatalos győzelmet.
+Jutalom: 450 $
+
+----------------------------------------------------------------------
+Jelenet: A csikó helye
+Szereplők: Jack Mercer, Earl Dawson
+
+Jack Mercer: Miért volt mindig egy üres boksz a kancák mellett?
+Earl Dawson: Ha pároztattok, legyen hozzá embered is. Utána már mehet vissza a dolgára. Walt előre helyet csinált a csikónak. Különben mire megérkezett, Bill már vett volna oda valamit.
+Jack Mercer: William Blackwood?
+Earl Dawson: Együtt vitték az egészet. Bill szedte a pénzt az órák után, Walt meg elköltötte, mire Bill beért vele a házba.
+Jack Mercer: Miért mentek szét?
+Earl Dawson: Utoljára egy Whiskey Sunrise nevű lovon vesztek össze. Én akkoriban jobban szerettem odakint dolgozni.
+
+======================================================================
+15. fejezet — Külön munka
+======================================================================
+Küldetés: Legyen legalább egy kis körkarámod, vagy végezz három szakági edzést.
+Jutalom: 450 $
+
+----------------------------------------------------------------------
+Jelenet: Külön munka
+Szereplők: Jack Mercer, Victor Caldwell
+
+Victor Caldwell: Ha kétféle munkát akar végeztetni, ahhoz két karám kell. Van helyük a nagy mellett?
+Jack Mercer: Hely van. A kerítés viszi el a pénzt.
+Victor Caldwell: A fűrésztelepen hivatkozzon rám. És ha már kiszállnak, kérjen árat a bővítésre is.
+Jack Mercer: Azt hittem, az ötszázhoz ne nyúljak.
+Victor Caldwell: Akkor még nem tudtam, mire képes.
+
+======================================================================
+16. fejezet — Nagyobb tervek
+======================================================================
+Küldetés: Legyen három lovad vagy két alkalmazottad.
+Jutalom: 500 $
+
+----------------------------------------------------------------------
+Jelenet: Nagyobb tervek
+Szereplők: Jack Mercer, Victor Caldwell
+
+Victor Caldwell: A patakon túli legelőn hány lovat tudna tartani?
+Jack Mercer: A Millerekén? Mérget vehetek rá, hogy Tom nem adja bérbe.
+Victor Caldwell: Bérbe valóban nem. Vásárláson gondolkodott már?
+Jack Mercer: Előbb a saját istállómat tölteném meg.
+Victor Caldwell: Helyes. És legyen, aki dolgozik is benne. A többit bízza rám.
+
+======================================================================
+17. fejezet — A patakon túl
+======================================================================
+Küldetés: Fejezz be egy hivatalos versenyt, majd nyisd meg a főistállót.
+Jutalom: 500 $
+
+----------------------------------------------------------------------
+Jelenet: A patakon túl
+Szereplők: Jack Mercer, Victor Caldwell
+
+Victor Caldwell: Megvan az ár. A Miller birtokért ennyiért máskor csak a legelőt kapná.
+Jack Mercer: A bank ennyit adna nekem?
+Victor Caldwell: A teljes vételárat, a Rockridge fedezetével. Tomék rendezhetnék a tartozásukat, még maradna is valamijük.
+Válaszlehetőségek:
+  1. Tom kért meg, hogy keressen vevőt?
+     Jack Mercer: Tom kért meg, hogy keressen vevőt?
+     Victor Caldwell: Én vetettem fel. Azt kérte, hagyjak neki időt a családdal beszélni.
+  2. És a házuk?
+     Jack Mercer: És a házuk?
+     Victor Caldwell: Az is benne van az árban. A költözésre kapnának haladékot.
+
+Jack Mercer: Ha ezzel Tomék is jól járnak… Hozza ki a szerződést. A verseny után az istállóban leszek.
+
+======================================================================
+18. fejezet — A heveder
+======================================================================
+Küldetés: Végezz egy hét edzést Jackkel.
+Jutalom: 550 $
+
+----------------------------------------------------------------------
+Jelenet: A heveder
+Szereplők: Jack Mercer, Ismeretlen, Walter „Walt” Mercer
+
+Ismeretlen: Rosszul csinálod.
+Jack Mercer: Tessék?
+Ismeretlen: Még egy lyukat húzol azon a hevederen, szegény jószág a saját fülén fog levegőt venni.
+Jack Mercer: Maga meg kicsoda, hogy csak úgy bejön az istállómba?
+Walter „Walt” Mercer: A te istállódba? Na, ez azért erős.
+Jack Mercer: Walt bácsi?
+Walter „Walt” Mercer: Utoljára még így hívtak.
+Jack Mercer: Te meghaltál.
+Walter „Walt” Mercer: Hallottam. Még az újságban is benne volt.
+Válaszlehetőségek:
+  1. Hadd nézzelek már meg közelebbről.
+     Jack Mercer: Hadd nézzelek már meg közelebbről.
+     Walter „Walt” Mercer: Gyere ide, kölyök. Csak a bal oldalamat óvatosan.
+  2. Hol voltál eddig?!
+     Jack Mercer: Hol voltál eddig?!
+     Walter „Walt” Mercer: Hadd fújjam ki magam. Még mindig úgy érzem, hogy mozog alattam a padló.
+
+Walter „Walt” Mercer: A motor állt le. Egy lakatlan szigetre sodródtam. Ha azok a halászok nem vesznek észre…
+Jack Mercer: Earl tudja?
+Walter „Walt” Mercer: Még nem. Előbb látni akartalak a nyeregben.
+Walter „Walt” Mercer: Szép munkát végeztél, kölyök.
+
+======================================================================
+19. fejezet — A toll
+======================================================================
+Küldetés: Nyisd meg a tulajdonosi házat.
+Jutalom: 550 $
+
+----------------------------------------------------------------------
+Jelenet: A toll
+Szereplők: Jack Mercer, Walter „Walt” Mercer
+
+Walter „Walt” Mercer: Beszéltem Bennett-tel. Te vezeted tovább a ranchot. Én majd szólok, ha valamit rosszul csinálsz.
+Jack Mercer: Akkor az elsőt mindjárt meg is beszélhetjük. A papírokat még nem írtam alá.
+Walter „Walt” Mercer: Milyen papírokat?
+Jack Mercer: Megvehetnénk a patak túloldalát. Tomék eladják.
+Walter „Walt” Mercer: Beszéltél Tommal?
+Jack Mercer: Caldwell intézi. A Rockridge lenne a fedezet.
+Walter „Walt” Mercer: Akkor te a saját házadra veszel fel hitelt, hogy Tomot kitehessék az övéből?
+Jack Mercer: Azt mondta, a család is így akarja.
+Walter „Walt” Mercer: Add ide a telefont. A számukat még tudom.
+
+======================================================================
+20. fejezet — Amit Tom mondott
+======================================================================
+Küldetés: Zárj egy hetet nyereséggel, vagy gyűjts 500 dollár versenydíjat.
+Jutalom: 600 $
+
+----------------------------------------------------------------------
+Jelenet: Amit Tom mondott
+Szereplők: Jack Mercer, Victor Caldwell, Walter „Walt” Mercer
+
+Victor Caldwell: Walter! Örömmel hallottam, hogy épségben hazatért.
+Walter „Walt” Mercer: Tom Millerrel beszéltem, Victor.
+Jack Mercer: Én úgy értettem, hogy Tomék el akarják adni a birtokot.
+Victor Caldwell: Azt mondtam, hogy a birtok hamarosan eladó lesz.
+Jack Mercer: A kettő nem ugyanaz.
+Victor Caldwell: Tom három hónapja nem fizet. Ha maga nem veszi meg, akad más érdeklődő.
+Walter „Walt” Mercer: Tom ma reggel bevitte a pénzt. Miért küldte haza?
+Victor Caldwell: A részletet vitte be. A bank most már az egész összeget kéri.
+Válaszlehetőségek:
+  1. Vigye vissza a szerződést.
+     Jack Mercer: Vigye vissza a szerződést.
+     Victor Caldwell: Rendben. A fuvarosnak szóljon, hogy a fát ezentúl előre kell kifizetnie.
+  2. És ha Tom talál másik bankot?
+     Jack Mercer: És ha Tom talál másik bankot?
+     Victor Caldwell: Akkor remélem, gyorsabban dönt, mint maga.
+
+Jack Mercer: Kölcsönt sem kérek, Victor.
+Walter „Walt” Mercer: Jack, a tollad.
+Jack Mercer: Hadd vigye.
+
+======================================================================
+21. fejezet — Earl beszéde
+======================================================================
+Küldetés: Indíts egy alkalmazottat hivatalos versenyen.
+Jutalom: 600 $
+
+----------------------------------------------------------------------
+Jelenet: Earl beszéde
+Szereplők: Jack Mercer, Walter „Walt” Mercer, Earl Dawson
+
+Jack Mercer: Earl, ülj le egy percre. Van itt valaki.
+Walter „Walt” Mercer: Szervusz, Earl.
+Earl Dawson: Én beszédet mondtam a búcsúztatódon.
+Walter „Walt” Mercer: Szépet?
+Earl Dawson: Nagyon szépet. Most már bánom.
+Jack Mercer: Magatokra hagyjalak?
+Earl Dawson: Ugyan. Küldj ki valakit helyetted a versenyre. Te is hallgasd meg, mi mindent összehordtam erről az emberről.
+
+======================================================================
+22. fejezet — A bejelentés
+======================================================================
+Küldetés: A saját lovaid átlagos erőnléte érje el a 80%-ot.
+Jutalom: 650 $
+
+----------------------------------------------------------------------
+Jelenet: A bejelentés
+Szereplők: Jack Mercer, Dr. Sarah Collins
+
+Dr. Sarah Collins: Sarah Collins vagyok, állatorvos. Túlterhelésről kaptunk bejelentést. Megnézhetem a lovakat?
+Válaszlehetőségek:
+  1. Ki tett bejelentést?
+     Jack Mercer: Ki tett bejelentést?
+     Dr. Sarah Collins: Nem hagyott nevet. Annyit tudok, hogy a versenyeken látta őket.
+  2. Mutassam, hol tartjuk a nyergeket?
+     Jack Mercer: Mutassam, hol tartjuk a nyergeket?
+     Dr. Sarah Collins: Köszönöm, előbb megnézném őket kötőfék nélkül, ahogy maguktól járnak.
+  3. És ha valamelyik épp edzésről jön?
+     Jack Mercer: És ha valamelyik épp edzésről jön?
+     Dr. Sarah Collins: Akkor megvárom, amíg kifújja magát. Van időm.
+
+Jack Mercer: Kávét?
+Dr. Sarah Collins: Ha maga főzi. Walterét már kóstoltam.
+
+======================================================================
+23. fejezet — A hűvös boksz
+======================================================================
+Küldetés: Legyen legalább első szintű regenerációs istállód.
+Jutalom: 650 $
+
+----------------------------------------------------------------------
+Jelenet: A hűvös boksz
+Szereplők: Jack Mercer, Dr. Sarah Collins
+
+Dr. Sarah Collins: Az ellenőrzést lezártam. Nem találtam okot további intézkedésre.
+Jack Mercer: Azért visszajönne máskor is?
+Dr. Sarah Collins: Persze. Mi aggasztja?
+Jack Mercer: Amikor sorra érnek haza a versenyről, a fáradtabbak is fel-alá járnak a zajban.
+Dr. Sarah Collins: A hátsó istállórészben délután is hűvös van. Ott nyugodtan pihenhetnének.
+
+======================================================================
+24. fejezet — Csendes műszak
+======================================================================
+Küldetés: Ossz be egy lovat és egy alkalmazottat együtt a regenerációs istállóba egy hétre.
+Jutalom: 700 $
+
+----------------------------------------------------------------------
+Jelenet: Csendes műszak
+Szereplők: Jack Mercer, Dr. Sarah Collins
+
+Jack Mercer: Mire figyeljen az, aki bent marad velük?
+Dr. Sarah Collins: Például arra, hogy mindegyik iszik-e. A tele vödör néha többet mond, mint egy üres.
+Jack Mercer: Ezt felírom.
+Dr. Sarah Collins: Azt is írja oda, hogy előbb nézzen bele. Egyszer fél délelőtt kerestük a bajt, mire valaki kihalászott belőle egy gyerekcipőt.
+
+======================================================================
+25. fejezet — Másik bank
+======================================================================
+Küldetés: Gyűjts 1 000 dollárt versenydíjakból.
+Jutalom: 700 $
+
+----------------------------------------------------------------------
+Jelenet: Másik bank
+Szereplők: Jack Mercer, Thomas Bennett
+
+Thomas Bennett: Tom Miller megkért, hogy adjam át a köszönetét. A szomszéd megyében átvállalták a hitelét. A ház és a föld is marad.
+Jack Mercer: Akkor mire kellett olyan sürgősen a válaszom?
+Thomas Bennett: Ezt én is megkérdeztem a banktól. Tudja, kinek kínálták fel a földet maga után?
+Jack Mercer: Kinek?
+Thomas Bennett: A Valley Landnek. A címük egy postafiók. Három másik birtok ügyében is oda írtam.
+
+======================================================================
+26. fejezet — Gerald
+======================================================================
+Küldetés: Indulj két különböző versenyszámban, vagy teljesíts három nevezést.
+Jutalom: 750 $
+
+----------------------------------------------------------------------
+Jelenet: Gerald
+Szereplők: Jack Mercer, Walter „Walt” Mercer
+
+Jack Mercer: Earl szerint volt valami Gerald is a szigeten.
+Walter „Walt” Mercer: Sirály. Esett az eső, ketten álltunk egy szikla alatt. Onnantól minden reggel jött a haláért.
+Válaszlehetőségek:
+  1. Hiányzik?
+     Jack Mercer: Hiányzik?
+     Walter „Walt” Mercer: Főleg evés közben. Megszoktam, hogy valaki nagyon figyel.
+  2. És a hajón mivel kínáltak meg?
+     Jack Mercer: És a hajón mivel kínáltak meg?
+     Walter „Walt” Mercer: Hallal. Azt hittem, Earl valahogy előre szólt.
+
+Jack Mercer: Kihez repültél egyáltalán?
+Walter „Walt” Mercer: A parton volt egy árverés. Csak nézelődni mentem volna.
+Jack Mercer: Ezt a részt Earlnek is így mesélted?
+Walter „Walt” Mercer: Ő se hitte el.
+
+======================================================================
+27. fejezet — A kerítés
+======================================================================
+Küldetés: Szerezz 20 hírnévpontot versenyeken, vagy érd el a megyei szintet.
+Jutalom: 750 $
+
+----------------------------------------------------------------------
+Jelenet: A kerítés
+Szereplők: Jack Mercer, Evelyn Blackwood
+
+Evelyn Blackwood: A nagybátyja jobban van?
+Jack Mercer: Már kifogásolta a harmadik kerítésoszlopot.
+Evelyn Blackwood: Akkor jobban van. Apám minden tavasszal kiegyenesítette azt az oszlopot.
+Jack Mercer: Azt hittem, sose jött át hozzánk.
+Evelyn Blackwood: Amikor még együtt jártak versenyre, az az oldal is a miénk volt.
+Jack Mercer: Evie, te meddig akarsz még magázni?
+Evelyn Blackwood: Azt vártam, mikor veszed észre, hogy csak én csinálom.
+
+======================================================================
+28. fejezet — Megyei mezőny
+======================================================================
+Küldetés: Fejezz be egy megyei vagy rangosabb versenyt.
+Jutalom: 800 $
+
+----------------------------------------------------------------------
+Jelenet: Megyei mezőny
+Szereplők: Jack Mercer, Walter „Walt” Mercer
+
+Walter „Walt” Mercer: A megyei pályán mindig a vasút mellett melegítettünk be.
+Jack Mercer: Attól tartasz, hogy megijed a ló?
+Walter „Walt” Mercer: Whiskey Sunrise szerette a vonatot. Ha meglátta, ment volna utána.
+Válaszlehetőségek:
+  1. Ő volt az, akin Billel összevesztetek?
+     Jack Mercer: Ő volt az, akin Billel összevesztetek?
+     Walter „Walt” Mercer: Bill el akarta adni. Én az országosra készültem vele. Mind a ketten már a pénzt költöttük, csak én még meg se nyertem.
+  2. Emlékezhetek rá gyerekkoromból?
+     Jack Mercer: Emlékezhetek rá gyerekkoromból?
+     Walter „Walt” Mercer: Inkább a vonatokra. Felültél a kerítésre, és számoltad a kocsikat.
+
+Walter „Walt” Mercer: Egyszer végig kellett néznem, ahogy elmegy egy tehervonat, mert nem voltál hajlandó leszállni.
+
+======================================================================
+29. fejezet — Az üres hely
+======================================================================
+Küldetés: Végezz összesen három képességedzést, akár több lóval.
+Jutalom: 800 $
+
+----------------------------------------------------------------------
+Jelenet: Az üres hely
+Szereplők: Jack Mercer, Earl Dawson
+
+Jack Mercer: Hogy lehet eltüntetni egy lovat innen úgy, hogy senki se látja?
+Earl Dawson: Látták. Még segítettek is felvezetni a kocsira.
+Jack Mercer: Kicsoda?
+Earl Dawson: Én. A fuvaros hozta Bill aláírt megbízását. Tudtam, hogy jó árat kínáltak a lóért.
+Jack Mercer: Mit mondott Walt?
+Earl Dawson: Először azt kérdezte, tettem-e fel szénát az útra. Csak utána kezdett kiabálni.
+
+======================================================================
+30. fejezet — Kettős nevezés
+======================================================================
+Küldetés: Egy héten két különböző lovad fejezzen be hivatalos versenyt.
+Jutalom: 850 $
+
+----------------------------------------------------------------------
+Jelenet: Kettős nevezés
+Szereplők: Jack Mercer, Evelyn Blackwood
+
+Evelyn Blackwood: Ha két lovat viszel egyszerre, fogadjunk, te is mindig a másodiknak felejtesz el vizet pakolni.
+Jack Mercer: Earl még a fuvarosnak is szénát adott Whiskey mellé.
+Evelyn Blackwood: Milyen fuvarosnak?
+Jack Mercer: Akit apád küldött.
+Evelyn Blackwood: Apa akkor a nővérénél volt. Mire hazaért, Walter már kiürítette a bokszot. Legalábbis ezt mesélte.
+Jack Mercer: Ezt jobb, ha elölről kezdjük.
+
+======================================================================
+31. fejezet — Fél ló ára
+======================================================================
+Küldetés: Érj el dobogót megyei vagy magasabb szinten.
+Jutalom: 850 $
+
+----------------------------------------------------------------------
+Jelenet: Fél ló ára
+Szereplők: Jack Mercer, Evelyn Blackwood
+
+Evelyn Blackwood: Apa ki akart szállni. Azt kérte, Walt fizesse ki a részét, ha már nem engedi eladni Whiskeyt.
+Jack Mercer: És amikor eltűnt a ló?
+Evelyn Blackwood: A bankban azt mondták, Walt készpénzben kérte a vételárat. Így a fele se járt volna apának, ha nem tudja bizonyítani, mennyit kapott.
+Válaszlehetőségek:
+  1. Látta apád az elszámolást?
+     Jack Mercer: Látta apád az elszámolást?
+     Evelyn Blackwood: Csak egy másolatot kapott. Megvan még valahol az irodában.
+  2. Miért nem kérdezte meg Waltot?
+     Jack Mercer: Miért nem kérdezte meg Waltot?
+     Evelyn Blackwood: Megkérdezte. A fél megye hallotta, annyira ordítottak.
+
+Evelyn Blackwood: Előkeresem azt a másolatot. Te kérdezd meg, mit látott a nagybátyád.
+
+======================================================================
+32. fejezet — Az utolsó szó
+======================================================================
+Küldetés: Teljesíts két edzéshétnek megfelelő munkát Jackkel, bármelyik körkarámban.
+Jutalom: 900 $
+
+----------------------------------------------------------------------
+Jelenet: Az utolsó szó
+Szereplők: Jack Mercer, Walter „Walt” Mercer
+
+Jack Mercer: Bill azt hitte, te tetted el a pénzt.
+Walter „Walt” Mercer: Tudom. A képembe mondta. Én meg megmutattam neki a fuvarlevelet az aláírásával.
+Jack Mercer: Mit szólt hozzá?
+Walter „Walt” Mercer: Hogy ilyen rondán még bal kézzel se ír. Azt mondtam, addig ne jöjjön vissza, amíg nem látom a pénzem.
+Jack Mercer: Visszajött?
+Walter „Walt” Mercer: Egyszer. Kint voltam a karámban. Intett, hogy menjek oda.
+Jack Mercer: És?
+Walter „Walt” Mercer: Még egy kört kértem a lótól. Aztán még egyet.
+
+======================================================================
+33. fejezet — A piros fiók
+======================================================================
+Küldetés: Szerezz két dobogós helyezést tetszőleges versenyeken.
+Jutalom: 900 $
+
+----------------------------------------------------------------------
+Jelenet: A piros fiók
+Szereplők: Jack Mercer, Mike
+
+Mike: A főnök hajlandó megadni, amit tavaly kértél. A sarokban lévő emelőt is megkapnád.
+Jack Mercer: Az ablak mellettit?
+Mike: Azt. És ha a húgod megint behozza azt a zöld autót, a tiéd a javítás.
+Válaszlehetőségek:
+  1. Mondd meg neki, hogy köszönöm, de maradok.
+     Jack Mercer: Mondd meg neki, hogy köszönöm, de maradok.
+     Mike: Jó. Akkor a szerszámaidat elküldöm Lucyval.
+  2. Mike, elcsomagolnád a szerszámaimat?
+     Jack Mercer: Mike, elcsomagolnád a szerszámaimat?
+     Mike: Már be is csomagoltam. Csak meg akartam várni, hogy te mondd ki.
+
+Jack Mercer: A hosszú dugókulcsot megtarthatod.
+Mike: Az jó, mert azt nem találom.
+
+======================================================================
+34. fejezet — Egy rossz vétel
+======================================================================
+Küldetés: Legyen 2 000 dollár tartalékod, vagy nyerj 1 500 dollárt versenyeken.
+Jutalom: 950 $
+
+----------------------------------------------------------------------
+Jelenet: Egy rossz vétel
+Szereplők: Jack Mercer, Walter „Walt” Mercer
+
+Jack Mercer: Apa üzeni, hogy örül, hogy a Miller-üzletből nem lett semmi.
+Walter „Walt” Mercer: Fogadjunk, hogy a végén még szóba került egy ló.
+Jack Mercer: Azt mondta, egyszer kölcsönadta neked a megtakarításukat. Tartozásokat kellett volna rendezned.
+Walter „Walt” Mercer: Azt hittem, megtaláltam a következő Whiskeyt.
+Jack Mercer: Jó ló volt?
+Walter „Walt” Mercer: Gyönyörű.
+Jack Mercer: Nem ezt kérdeztem.
+Walter „Walt” Mercer: Tudom.
+
+======================================================================
+35. fejezet — A vasárnapi órák
+======================================================================
+Küldetés: Teljesíts négy lovardai lóhetet vagy két hivatalos indulást Jackkel.
+Jutalom: 950 $
+
+----------------------------------------------------------------------
+Jelenet: A vasárnapi órák
+Szereplők: Jack Mercer, Earl Dawson
+
+Jack Mercer: Apa végül visszakapta a pénzét?
+Earl Dawson: Az utolsó centig. A végén Walt már vasárnap este is órákat adott.
+Jack Mercer: Akkor miért nem békültek ki?
+Earl Dawson: Mire kifizette, te már az iskolát fejezted be. Walt helyet ígért neked a csapatban.
+Jack Mercer: Apa meg beíratott szerelőnek.
+Earl Dawson: Henry azt kérdezte tőle, miből fog neked fizetni. Walt azóta is adós a válasszal.
+
+======================================================================
+36. fejezet — Amit apád látott
+======================================================================
+Küldetés: Egy héten eddzen egy alkalmazott, miközben Jack versenyez.
+Jutalom: 1000 $
+
+----------------------------------------------------------------------
+Jelenet: Amit apád látott
+Szereplők: Jack Mercer, Walter „Walt” Mercer
+
+Jack Mercer: Tényleg felvettél volna iskola után?
+Walter „Walt” Mercer: Persze. A te kezed alatt az ideges ló is megállt.
+Jack Mercer: Akkor miért nem mondtad ezt apának?
+Walter „Walt” Mercer: Mondtam. Azt is, hogy semmi köze hozzá, mi lesz a fiából.
+Válaszlehetőségek:
+  1. Erre mit mondott?
+     Jack Mercer: Erre mit mondott?
+     Walter „Walt” Mercer: Hogy akkor a tandíjadat is intézzem én. Jogos volt.
+  2. Azért írhattál volna.
+     Jack Mercer: Azért írhattál volna.
+     Walter „Walt” Mercer: Írhattam volna. Mire rászántam magam, már azt se tudtam, hol dolgozol.
+
+Jack Mercer: Egyszer eljöhetnél megnézni, hogy megy, amikor másra bízom a karámot.
+Walter „Walt” Mercer: Ott szoktam állni a fák alatt. Onnan jobban látni.
+
+======================================================================
+37. fejezet — A másolat
+======================================================================
+Küldetés: Nyisd meg a tulajdonosi házat.
+Jutalom: 1000 $
+
+----------------------------------------------------------------------
+Jelenet: A másolat
+Szereplők: Jack Mercer, Evelyn Blackwood
+
+Evelyn Blackwood: Megtaláltam a banki elszámolást. A hátuljára apa felírta, ki hozta ki neki.
+Jack Mercer: Ki volt?
+Evelyn Blackwood: A bank egyik pénztárosa. Ruth Bell. Ismered?
+Jack Mercer: Bennett talán tudja, hol keressük.
+Válaszlehetőségek:
+  1. Odaadhatom neki?
+     Jack Mercer: Odaadhatom neki?
+     Evelyn Blackwood: Ezért hoztam. A hátulját is mutasd meg.
+  2. Nem bánod, ha ebbe más is belelát?
+     Jack Mercer: Nem bánod, ha ebbe más is belelát?
+     Evelyn Blackwood: Jack, én húsz évig csak az egyik oldalát ismertem. Vidd el.
+
+
+======================================================================
+38. fejezet — Két példány
+======================================================================
+Küldetés: Gyűjts 30 hírnévpontot, vagy rendelkezz állami indulási jogosultsággal.
+Jutalom: 1050 $
+
+----------------------------------------------------------------------
+Jelenet: Két példány
+Szereplők: Jack Mercer, Thomas Bennett
+
+Thomas Bennett: Ruth Bell emlékszik a kifizetésre. Pontosabban arra, hogy nem volt ilyen kifizetés.
+Jack Mercer: Akkor mit vitt el Williamnek?
+Thomas Bennett: Lezárt borítékot. Azt hitte, a bank szokásos havi értesítője.
+Jack Mercer: Meg tudja mondani, kitől kapta?
+Thomas Bennett: Azt kérte, előbb hadd beszéljen a saját ügyvédjével. Ezt a tanácsot én is megadtam volna neki.
+
+======================================================================
+39. fejezet — Az itató
+======================================================================
+Küldetés: Gyűjts három lóhétnyi szakági edzést.
+Jutalom: 1050 $
+
+----------------------------------------------------------------------
+Jelenet: Az itató
+Szereplők: Jack Mercer, Evelyn Blackwood
+
+Evelyn Blackwood: Megvan még az a rozsdás itató a kis karám mellett?
+Jack Mercer: Attól függ. Tanúkat keresel?
+Evelyn Blackwood: Arra emlékszel, miért löktél bele?
+Válaszlehetőségek:
+  1. Mert csaltál.
+     Jack Mercer: Mert csaltál.
+     Evelyn Blackwood: Azt mondtad, az nyer, aki előbb ér a kapuhoz. Én előbb értem oda.
+  2. Valami verseny volt, ugye?
+     Jack Mercer: Valami verseny volt, ugye?
+     Evelyn Blackwood: A kapuig. Te még mindig a kengyelt igazgattad, amikor én már visszafelé jöttem.
+
+Jack Mercer: Abban egyeztünk meg, hogy lóval.
+Evelyn Blackwood: Ebben máig nem vagyok biztos.
+
+======================================================================
+40. fejezet — Earl emlékezete
+======================================================================
+Küldetés: Érj el két megyei vagy rangosabb dobogót.
+Jutalom: 1100 $
+
+----------------------------------------------------------------------
+Jelenet: Earl emlékezete
+Szereplők: Jack Mercer, Earl Dawson
+
+Jack Mercer: Emlékszel még a fuvaros nevére?
+Earl Dawson: Nem. Azt viszont tudom, hol találod.
+Jack Mercer: Hogyhogy?
+Earl Dawson: A megyei pályán ő mérte a nyergeket. Hiányzik a bal kisujja. Annak idején a mérlegre fogta.
+Jack Mercer: Legközelebb megkérdezem a bírókat.
+Earl Dawson: Inkább majd én. Ha te odamész kisujjakat számolni, még eltiltanak.
+
+======================================================================
+41. fejezet — A másik végállomás
+======================================================================
+Küldetés: Fejezz be három hivatalos indulást legalább két különböző lóval.
+Jutalom: 1100 $
+
+----------------------------------------------------------------------
+Jelenet: A másik végállomás
+Szereplők: Jack Mercer, Earl Dawson
+
+Earl Dawson: Megvan az ember. Semmi baja a kisujjának, csak mindig maga alá hajtja. Nekem meg húsz éve meséli ezt a mérleges dolgot.
+Jack Mercer: Hová vitte Whiskeyt?
+Earl Dawson: Egy kis árverésre, a hegy túloldalára. A papíron más név szerepelt. Azt hitte, rossz lovat adtam fel.
+Jack Mercer: Miért nem hívott fel?
+Earl Dawson: Felhívta azt, aki fizette a fuvart. Azt mondták, vigye csak tovább. Bennett már beszél vele.
+
+======================================================================
+42. fejezet — Két rajt között
+======================================================================
+Küldetés: Egy heti záráskor legyen legalább 80% az átlagos erőnlét.
+Jutalom: 1150 $
+
+----------------------------------------------------------------------
+Jelenet: Két rajt között
+Szereplők: Jack Mercer, Dr. Sarah Collins
+
+Dr. Sarah Collins: Tudja, ki érdeklődött nálam, hogy rendben találtam-e az itteni lovakat?
+Jack Mercer: Mondja, hogy nem megint valami bejelentés.
+Dr. Sarah Collins: Evelyn. Azt mondta, maga néha hamarabb észreveszi, ha egy ló fáradt, mint ha saját maga.
+Válaszlehetőségek:
+  1. Erre mit felelt?
+     Jack Mercer: Erre mit felelt?
+     Dr. Sarah Collins: Hogy a második felével forduljon a háziorvosához.
+  2. Ezt most bóknak vegyem?
+     Jack Mercer: Ezt most bóknak vegyem?
+     Dr. Sarah Collins: Én annak vettem volna.
+
+Jack Mercer: Ha legközelebb látja, mondja meg neki, hogy alszom is néha.
+
+======================================================================
+43. fejezet — Az állami mezőny
+======================================================================
+Küldetés: Fejezz be egy legalább háromcsillagos versenyt.
+Jutalom: 1150 $
+
+----------------------------------------------------------------------
+Jelenet: Az állami mezőny
+Szereplők: Jack Mercer, Evelyn Blackwood
+
+Evelyn Blackwood: Az állami pályán van egy rossz deszka a kijáratnál. Ha rálép egy ló, akkorát csattan, hogy a többi is megugrik.
+Jack Mercer: Minden ellenfelednek szólsz?
+Evelyn Blackwood: Szóltam a rendezőknek is. Azt mondták, szerelő kell hozzá.
+Jack Mercer: Van nálam szerszám.
+Evelyn Blackwood: Tudom. Ezért szóltam neked.
+
+======================================================================
+44. fejezet — A hordozható műhely
+======================================================================
+Küldetés: Szerezz állami vagy magasabb szinten dobogós helyezést.
+Jutalom: 1200 $
+
+----------------------------------------------------------------------
+Jelenet: A hordozható műhely
+Szereplők: Jack Mercer, Mike
+
+Mike: Kivágtunk az újságból. A Rockridge neve alatt ott volt a tiéd is.
+Jack Mercer: És most hol vagyok?
+Mike: Az öltöző falán. A tavalyi naptár helyén.
+Válaszlehetőségek:
+  1. Az volt a kedvenced.
+     Jack Mercer: Az volt a kedvenced.
+     Mike: A többiek leszavaztak.
+  2. Azért a dátumot néha írjátok át.
+     Jack Mercer: Azért a dátumot néha írjátok át.
+     Mike: Majd Lucy bejön és megcsinálja. Egyébként apád két példányt vett.
+
+Jack Mercer: Kettőt?
+Mike: Az egyiket nekünk hozta.
+
+======================================================================
+45. fejezet — A célegyenes
+======================================================================
+Küldetés: Nyerj egy legalább háromcsillagos hivatalos versenyt bármelyik lóval és lovassal.
+Jutalom: 1200 $
+
+----------------------------------------------------------------------
+Jelenet: A célegyenes
+Szereplők: Jack Mercer, Walter „Walt” Mercer
+
+Walter „Walt” Mercer: Ha egyszer az államin elsőnek mondják be a Rockridge nevét, figyeld meg Earlt.
+Jack Mercer: Mit csinál?
+Walter „Walt” Mercer: Leveszi a kalapját. Még akkor is, ha otthon hallgatja a rádiót.
+Válaszlehetőségek:
+  1. Te honnan tudod?
+     Jack Mercer: Te honnan tudod?
+     Walter „Walt” Mercer: Egyszer végigültem nála egy egész közvetítést. Az utolsó számban indultunk.
+  2. És te mit szoktál csinálni?
+     Jack Mercer: És te mit szoktál csinálni?
+     Walter „Walt” Mercer: Én csak azért veszem le, mert ő is.
+
+
+======================================================================
+46. fejezet — A kalap
+======================================================================
+Küldetés: Teljesíts egy edzéshetet bármelyik lóval.
+Jutalom: 1250 $
+
+----------------------------------------------------------------------
+Jelenet: A kalap
+Szereplők: Jack Mercer, Earl Dawson
+
+Jack Mercer: Earl, hallottad, hogy a Rockridge nyert?
+Earl Dawson: Hogy hallottam-e? Walt úgy megszorította a karomat, hogy még most is látszik.
+Jack Mercer: Ő mesélt a kalapodról.
+Earl Dawson: Arról is mesélt, hogy ő kezdte? Bill egyszer vett neki egy számmal kisebbet. Az izgalomtól mindig megfájdult benne a feje.
+Jack Mercer: Ma bent lesztek az edzésen?
+Earl Dawson: Az öreg már kint van. Hoztam neki egy széket, de eddig csak a kalapját tette rá.
+
+======================================================================
+47. fejezet — A postafiók
+======================================================================
+Küldetés: Nyisd meg a tulajdonosi házat.
+Jutalom: 1250 $
+
+----------------------------------------------------------------------
+Jelenet: A postafiók
+Szereplők: Jack Mercer, Thomas Bennett
+
+Thomas Bennett: Ruth Bell vallomást tett. Caldwell adta át neki a borítékot. Ő rendelte meg a fuvart is, a Valley Land nevében.
+Jack Mercer: Az a cég, amelyik Tomékra várt?
+Thomas Bennett: Igen. Caldwell a tulajdonosa. A bank most sorra átnézi, kiknek a földje került hozzá.
+Jack Mercer: És Bill aláírása?
+Thomas Bennett: A fuvaros megőrizte a másodpéldányt. Ruth látta, ahogy Caldwell rámásolja egy korábbi megbízásról.
+Válaszlehetőségek:
+  1. Miért éppen Whiskey?
+     Jack Mercer: Miért éppen Whiskey?
+     Thomas Bennett: Ruth szerint arra számított, hogy a két társ külön már könnyebben eladja a földjét.
+  2. A bank is tudott erről?
+     Jack Mercer: A bank is tudott erről?
+     Thomas Bennett: A központ most tőlem kérdezi, mit tudok még a saját fiókjukról.
+
+Thomas Bennett: A bank felfüggesztette Caldwellt. Ha felkeresi, semmit se írjon alá.
+
+======================================================================
+48. fejezet — Pár száz dollár
+======================================================================
+Küldetés: Fejezz be egy hetet legalább egy pihenő lóval.
+Jutalom: 1300 $
+
+----------------------------------------------------------------------
+Jelenet: Pár száz dollár
+Szereplők: Jack Mercer, Victor Caldwell
+
+Victor Caldwell: Eljöttem a lószállító kulcsáért, Mercer úr.
+Jack Mercer: A kulcsot megkapja. Mi lett a lóval?
+Victor Caldwell: Melyikkel?
+Jack Mercer: Whiskey Sunrise-zal.
+Victor Caldwell: Ó, igen. A nagybátyja nagy büszkesége.
+Jack Mercer: Hová vitték az árverés után?
+Victor Caldwell: Valami családhoz. Már nem emlékszem a nevükre.
+Jack Mercer: Eladták?
+Victor Caldwell: Pár száz dollárért, ha jól emlékszem. Az apuka születésnapi ajándékot keresett a gyerekeinek.
+Jack Mercer: Pár száz dollárért?
+Victor Caldwell: Gondoljon csak bele, Mercer úr. Az a csodálatos versenyló, amelyért annak idején egy kisebb vagyont ajánlottak, végül néhány elkényeztetett kölyök játékszere lett.
+
+======================================================================
+49. fejezet — A gyerekek
+======================================================================
+Küldetés: Teljesíts két lovardai lóhetet vagy két edzést.
+Jutalom: 1300 $
+
+----------------------------------------------------------------------
+Jelenet: A gyerekek
+Szereplők: Jack Mercer, Walter „Walt” Mercer
+
+Jack Mercer: Bill nem adta el Whiskeyt. Caldwell hamisította a megbízást. Bennettnek megvan a tanúja is.
+Walter „Walt” Mercer: Bill azt mondta, nézzem meg jobban az aláírást.
+Jack Mercer: Caldwell azt is elmondta, hová került Whiskey.
+Walter „Walt” Mercer: Hová?
+Jack Mercer: Egy család vette meg. A gyerekeknek. Pár száz dollárért.
+Walter „Walt” Mercer: …
+Jack Mercer: Sajnálom, Walt bácsi.
+Walter „Walt” Mercer: Mit?
+Jack Mercer: Hát… hogy így végezte.
+Walter „Walt” Mercer: Whiskey szerette a gyerekeket. Te is felmásztál rá egyszer, amikor még olyan kicsi voltál, hogy a lábad se ért át rajta.
+Jack Mercer: Erre nem is emlékszem.
+Walter „Walt” Mercer: Én igen.
+Walter „Walt” Mercer: Remélem, elkényeztették.
+
+======================================================================
+50. fejezet — A régi nyereg
+======================================================================
+Küldetés: Fejezz be egy heti edzést Jackkel.
+Jutalom: 1350 $
+
+----------------------------------------------------------------------
+Jelenet: A régi nyereg
+Szereplők: Jack Mercer, Evelyn Blackwood, Walter „Walt” Mercer
+
+Jack Mercer: Evelyn, elmondtam Waltnak, mit talált Bennett. Azt kérte, maradjak itt.
+Evelyn Blackwood: Jó. Én meg elhoztam apa nyergét. Hátha lehet még használni.
+Walter „Walt” Mercer: Baloldalt van rajta egy jókora karcolás.
+Evelyn Blackwood: Azt mondta, leesett vele egy kerítésről.
+Walter „Walt” Mercer: Én karcoltam meg. Kölcsönvettem, és amikor meglátta, azt mondtam, már úgy volt.
+Evelyn Blackwood: Tudta.
+Walter „Walt” Mercer: Tessék?
+Evelyn Blackwood: Nekem is elmesélte. Csak azt mondta, ne szóljak magának.
+Walter „Walt” Mercer: Az a vén csibész.
+Walter „Walt” Mercer: Sok mindenért kellene bocsánatot kérnem tőle, Evelyn.
+Evelyn Blackwood: Tudom.
+Walter „Walt” Mercer: Bárcsak még egyszer beszélhetnék vele.
+Evelyn Blackwood: Velem beszélhet.
+
+======================================================================
+51. fejezet — Vasárnapi ebéd
+======================================================================
+Küldetés: Zárj egy hetet úgy, hogy egy alkalmazottad edz, Jack pedig nincs beosztva.
+Jutalom: 1350 $
+
+----------------------------------------------------------------------
+Jelenet: Vasárnapi ebéd
+Szereplők: Jack Mercer, Walter „Walt” Mercer
+
+Walter „Walt” Mercer: Beszéltem apáddal. Vasárnap átjönnek anyáddal. Lucy is, ha nem dolgozik.
+Jack Mercer: Te hívtad fel?
+Walter „Walt” Mercer: Igen.
+Válaszlehetőségek:
+  1. Mit mondtál neki?
+     Jack Mercer: Mit mondtál neki?
+     Walter „Walt” Mercer: Hogy igaza volt. Én se engedtem volna a fiamat egy olyan emberhez dolgozni, aki a saját öccsének is alig tud fizetni.
+  2. Hogy fogadta?
+     Jack Mercer: Hogy fogadta?
+     Walter „Walt” Mercer: Amikor azt mondtam, igaza volt, először azt hitte, Earl szórakozik a telefonnal.
+
+Walter „Walt” Mercer: Egyébként büszke vagyok rád, Jack. Ezt neki már mondtam, neked még nem.
+Walter „Walt” Mercer: Akad, aki helyettesítsen? Henryvel ketten nem fogjuk megenni, amit anyád hoz.
+
+======================================================================
+52. fejezet — Rockridge
+======================================================================
+Küldetés: Fejezz be egy hivatalos versenyt a Rockridge színeiben, bármilyen helyezéssel.
+Jutalom: 1400 $
+
+----------------------------------------------------------------------
+Jelenet: Rockridge
+Szereplők: Jack Mercer, Thomas Bennett
+
+Thomas Bennett: Ma reggel letartóztatták Caldwellt. A bank átadta a hatóságoknak a többi földügy iratait is.
+Jack Mercer: Most mi lesz?
+Thomas Bennett: Valószínűleg drágább ügyvédet fogad, mint amilyen én vagyok.
+Jack Mercer: Ez lehetséges?
+Thomas Bennett: Mercer úr, kezd egyre jobban hasonlítani a nagybátyjára.
+Thomas Bennett: Még valami. Walter véglegesítette az átadást. Most már a saját nevében írhatja alá a közös gazdaság szerződését.
+Jack Mercer: Milyen közös gazdaságét?
+Thomas Bennett: Ó. Ezek szerint előbb kellett volna hagynom, hogy Miss Blackwood beszéljen magával.
+
+======================================================================
+53. fejezet — Közös nevezés
+======================================================================
+Küldetés: Zárj egy hetet legalább egy ló edzésével.
+Jutalom: 1400 $
+
+----------------------------------------------------------------------
+Jelenet: Közös nevezés
+Szereplők: Jack Mercer, Evelyn Blackwood
+
+Evelyn Blackwood: Bennett elszólta magát, ugye?
+Jack Mercer: Csak a közös gazdaságig jutott.
+Evelyn Blackwood: A két birtokot újra egyben vezetnénk. Te viszed tovább a Rockridge istállóját, én a miénket. A közös ügyekben együtt döntünk. Mit szólsz?
+Válaszlehetőségek:
+  1. Akkor mostantól csapattársak vagyunk?
+     Jack Mercer: Akkor mostantól csapattársak vagyunk?
+     Evelyn Blackwood: Üzlettársak. A különbséget majd észreveszed a pályán.
+  2. Az itatót ki kapja?
+     Jack Mercer: Az itatót ki kapja?
+     Evelyn Blackwood: Közös marad. De ha még egyszer belelöksz, viszlek magammal.
+
+Jack Mercer: Benne vagyok. És lenne még valami, amit már a megyei óta kérdezni akarok.
+Evelyn Blackwood: Hogy miért várlak meg mindig edzés után?
+Jack Mercer: Azt hittem, Earllel jársz haza.
+Evelyn Blackwood: Jack, Earl a másik irányban lakik.
+Jack Mercer: Akkor ha most megcsókollak, nem ér meglepetés?
+Evelyn Blackwood: Az lepne meg, ha megint elengednél egyedül.
+
+======================================================================
+Epilógus — Megérdemelt pihenés
+======================================================================
+Küldetés: A történet véget ért. A gazdaságot és a versenyzést szabadon folytathatod.
+Jutalom: —
+
+----------------------------------------------------------------------
+Jelenet: Megérdemelt pihenés
+Szereplők: Jack Mercer, Earl Dawson, Walter „Walt” Mercer
+
+Jack Mercer: Tessék, két kávé. Evelyn azt üzeni, hogy ha még egy széket kihozunk, ő is ideköltözik a verandára.
+Earl Dawson: A barátnődnek bármikor átadom a helyem.
+Jack Mercer: Maradj csak, Earl. Én ideülök a lépcsőre.
+Earl Dawson: Egész pofás lett ez a hely.
+Walter „Walt” Mercer: Egész pofás.
+Earl Dawson: A kölyök azért tud valamit.
+Walter „Walt” Mercer: Tőlem tanulta.
+Earl Dawson: Persze. Főleg azt, hogyan kell pénzt keresni.
+Walter „Walt” Mercer: Szerinted Bill mit szólna hozzá?
+Earl Dawson: Először biztosan találna valamit, amibe beleköthet.
+Walter „Walt” Mercer: Az biztos.
+Earl Dawson: Aztán leülne ide közénk.
+Walter „Walt” Mercer: Igen. Azt hiszem, leülne.
+Earl Dawson: Na és most mihez kezdesz?
+Walter „Walt” Mercer: Gondoltam, élvezem egy kicsit az életet.
+Earl Dawson: Horgászat?
+Walter „Walt” Mercer: Csak ha te horgászol. Én viszem a kávét.
